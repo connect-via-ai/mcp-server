@@ -346,6 +346,17 @@ files attached to your assistant's chat.
   code `personal_plan_required` and a billing link. Subscribe in Via, then retry.
 - **Results still running:** Continue reading the same result. Pending or failed work does
   not mean that your network has no matches.
+- **Invalid inputs:** Correct only the named fields, preserve every requested
+  filter and network, and retry once. Use JSON arrays, `name_query` for a person,
+  `companies` for employers, `person_identifiers` for emails or profile URLs, and
+  `domains` for company domains. Unambiguous corrections are disclosed in
+  `structuredContent.coercions` and warnings; conflicting inputs need clarification.
+- **No exact person match:** Check the reported search scope or supply an exact
+  identifier. Searching a broader network or connection degree requires your
+  explicit choice; an empty result does not establish that a person is unknown.
+- **Ambiguous names or Lists:** Choose from the authorized candidates rather
+  than guessing. Use `read_target_lists` to discover a List's exact identifier.
+  Network-name candidates and Target List candidates are different selections.
 - **No interactive table:** Use a client with MCP Apps support, or ask for data rows.
 - **Missing relationship evidence:** Request it for selected rows or open the person's
   Pathways. Deferred evidence does not arrive through repeated page reads alone.
