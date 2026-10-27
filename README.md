@@ -237,6 +237,7 @@ none of them lists the hinted employer.
 | ------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | `run_network_query`             | Find People or Companies using your network and optional company columns from files stored in Via, with Access on each row and Pathways from a selected person. |
 | `get_authenticated_user`        | Read your Via profile and your Terms/onboarding status.                                                                                                         |
+| `list_teams`                    | List your Teams, including your personal Team, and see which one Via is working in.                                                                             |
 | `read_outreach_handoffs`        | List the email hand-offs you queued in Via for your own agent to write, or read one with its full brief and draft.                                              |
 | `get_writing_profile`           | Read your own writing profile, including your intro email instructions, remembered wording and custom parts.                                                    |
 | `read_saved_network`            | Read one of your saved Networks and its members.                                                                                                                |
@@ -254,6 +255,7 @@ These manage Via workspace data and settings, including lists, networks, follows
 
 | Tool                         | Description                                                                                             |
 | ---------------------------- | ------------------------------------------------------------------------------------------------------- |
+| `switch_team`                | Switch the Team Via works in, after a preview you confirm, and keep that choice across sessions.        |
 | `complete_outreach_handoff`  | Mark a queued email hand-off as drafted or skipped once your agent has handled it.                      |
 | `draft_intro`                | Write or rewrite an email asking a connection to introduce you, saved as a draft in Via and never sent. |
 | `capture_to_dossier`         | Save notes, emails or research to the private dossiers of the people and companies they mention.        |
@@ -336,6 +338,18 @@ Via alone does not grant access to them or to your chat history.
 Paste company names or domains for a direct query. File-column references require a file
 already stored in Via with an authorized attachment identifier. They cannot read arbitrary
 files attached to your assistant's chat.
+
+## Teams
+
+The connector starts in the organization you chose when you signed in. Ask for
+`list_teams` to see every Team you belong to, including your personal Team; it marks
+the Team Via is working in. `switch_team` shows a preview first and switches only
+after you confirm. The choice persists across sessions and clients for your account.
+After a switch, every result starts with "Working in Team: <name>". If you lose
+membership in the Team you switched to, the switch is dropped and the next result says
+so once. Reconnecting the connector and picking a different organization does not clear a
+switch; call `switch_team` to change it. The Via web app's team selection is separate and is not
+changed.
 
 ## Troubleshooting
 
