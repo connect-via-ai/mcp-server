@@ -315,6 +315,12 @@ one, such as shared work history or email activity.
 Access summary and likely introducers; select the row to open their Pathways, showing
 the strongest route in along with its supporting evidence.
 
+To open a Person's Pathways, use the returned People result link and copy
+the selected person's row handle exactly. Do not substitute a person identifier,
+an incomplete result link or a Companies row. A person on a later page works
+the same way: read that page from the saved result, then select its row
+without repeating the search.
+
 ### Example 3: Comparing target accounts
 
 **User prompt:** "Compare Stripe and HubSpot by how well my network can reach them."
@@ -365,6 +371,14 @@ changed.
   `companies` for employers, `person_identifiers` for emails or profile URLs, and
   `domains` for company domains. Unambiguous corrections are disclosed in
   `structuredContent.coercions` and warnings; conflicting inputs need clarification.
+- **Pathways input error:** Correct the indicated fields before another call.
+  Copy the returned People result link and selected person row handle exactly;
+  remove unsupported fields. For a Companies result, request People with
+  `run_network_query` and preserve the original filters and Networks. Do not
+  repeat a permanent error unchanged. If the result has expired,
+  follow its search-again guidance. Temporary retrieval failures stay separate
+  from invalid selections; retry a temporary failure at most once, then stop
+  and report it if it persists.
 - **No exact person match:** Check the reported search scope or supply an exact
   identifier. Searching a broader network or connection degree requires your
   explicit choice; an empty result does not establish that a person is unknown.
