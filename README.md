@@ -78,8 +78,9 @@ Via enforces the applicable confirmation requirements. The connector does not se
 
 ### Onboard your agent
 
-In Via, open **Agent → Connect** and click the **Onboard your agent** pill.
-The same pill is also available in **Agent → Extensions**.
+In Via's account menu, choose **Configure agent → Knowledge → Connect where you work**,
+then click the **Onboard your agent** pill.
+The same pill is also available in **Configure agent → Extensions**.
 Paste the copied request into Claude, ChatGPT, Codex, Grok Bot, or Meta Muse.
 The public [agent setup guide](https://app.connectvia.ai/get-started.md) gives each client
 its own connection steps and requires an authenticated profile check before reporting success.
