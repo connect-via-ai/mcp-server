@@ -93,6 +93,9 @@ For typed navigation, use `open agent MCP` or `go to the MCP tab`.
 `MCP panel` still refers to the existing connector-status panel, not the setup tab.
 
 The guide is published from `ui-chat/public/get-started.md` through the existing UI release.
+The static server returns both baked and published Markdown files as
+`text/plain; charset=utf-8`, independently of the host MIME database, so external
+clients can read the guide instead of receiving a binary download.
 It can be fetched without a Via session. Private data and MCP tools still require OAuth.
 
 ### Prerequisites
