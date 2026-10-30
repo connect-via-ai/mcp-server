@@ -76,6 +76,19 @@ Via enforces the applicable confirmation requirements. The connector does not se
 
 ## Setup
 
+### Onboard your agent
+
+In Via, open **Agent → Extensions** and click the **Onboard your agent** pill.
+Paste the copied request into Claude, ChatGPT, Codex, Grok Bot, or Meta Muse.
+The public [agent setup guide](https://app.connectvia.ai/get-started.md) gives each client
+its own connection steps and requires an authenticated profile check before reporting success.
+The pill copies one universal prompt; client selection and instructions stay in the guide.
+Copying the request does not connect an account or authorize access. Custom-connector
+availability depends on the client and account; the guide reports unsupported setup steps.
+
+The guide is published from `ui-chat/public/get-started.md` through the existing UI release.
+It can be fetched without a Via session. Private data and MCP tools still require OAuth.
+
 ### Prerequisites
 
 - A [Via AI](https://www.connectvia.ai) account
@@ -201,7 +214,7 @@ requests render the retained result without another query or duplicate tables.
 The **Via** plugin bundles that skill with the connector for one-step setup.
 
 Both are available once you're signed in at [app.connectvia.ai](https://app.connectvia.ai):
-open the **Agent** panel, choose the **Connect** tab, and use the **Downloads** section of
+open the **Agent** panel, choose **Labs**, and use the **Downloads** section of
 the **Via for Claude** card. The plugin installs by uploading its ZIP in Claude's
 **Customize -> Plugins**; the skill unzips alongside your custom connector.
 
