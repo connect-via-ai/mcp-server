@@ -89,6 +89,9 @@ The pill copies the same universal prompt from every entry point.
 Copying the request does not connect an account or authorize access. Custom-connector
 availability depends on the client and account; the guide reports unsupported setup steps.
 
+For typed navigation, use `open agent MCP` or `go to the MCP tab`.
+`MCP panel` still refers to the existing connector-status panel, not the setup tab.
+
 The guide is published from `ui-chat/public/get-started.md` through the existing UI release.
 It can be fetched without a Via session. Private data and MCP tools still require OAuth.
 
