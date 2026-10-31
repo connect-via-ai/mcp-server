@@ -31,6 +31,12 @@ Via enforces the applicable confirmation requirements. The connector does not se
   Without `row_ids`, `limit` defaults to 25. Brief and full modes cover the same
   selected people. Another connected app can consume this payload; this read does
   not update your CRM or send email.
+- **CSV exports**: Export the complete retained result or saved Target List, not
+  just its displayed page. After confirmation, the authenticated MCP response
+  includes the canonical CSV as an embedded file and retains the private download
+  link. A compatible client can save the file without a browser session. Opening
+  the download link in a browser still requires signing in to Via. Exporting a
+  file does not send it to another person or confirm delivery by the client.
 - **Target lists**: Save a complete People or Companies result, reopen a saved list,
   and review its targets, next actions, and history. Saved lists show their latest
   recorded Access while background checks update it. Opening a list also shows its
@@ -295,7 +301,7 @@ These manage Via workspace data and settings, including lists, networks, follows
 | `follow_for_research`        | Follow a company or person to receive research updates on a cadence you choose.                         |
 | `update_agent_settings`      | Change your network agent's mission, watched topics, or how often it looks and reports.                 |
 | `remove_network_result_rows` | Remove matching rows from a result after you confirm the change.                                        |
-| `export_results`             | Export a result or a Target List's targets to a private CSV download.                                   |
+| `export_results`             | Export a result or a Target List's targets as a CSV file and private download link.                     |
 | `add_target_list_members`    | Add people or companies to a Target List after you confirm the change.                                  |
 | `remove_target_list_members` | Remove people or companies from a Target List after you confirm the change.                             |
 | `archive_target_list`        | Archive a Target List after you confirm the change.                                                     |
