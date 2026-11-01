@@ -214,6 +214,20 @@ rerun it. If a selected person's search has expired, Via returns fresh People
 results so you can select a person again; it does not choose from an old row ID.
 If the saved search is unavailable, run the original request again.
 
+Saved Networks may be owned by your active Team: use `owner_team_id` and an
+`operation_key` with `create_saved_network`, then the returned
+`team-network:UUID` key with `update_saved_network`. Team managers can add and
+remove canonical people in batches; add/remove steps use separate operation
+keys. `set_team_default_network` previews the exact authorized target and needs
+confirmation before saving it.
+
+Only a fresh search without an explicit lens adopts the active Team's default
+Network, at first degree. With no Team default it uses Personal at both degrees.
+Explicit scopes, source-off choices, named/list/result Networks, authored degree
+rules and saved-result continuations keep their own scope. Changing a default
+does not rewrite prior results. An unavailable default read stops the fresh
+search instead of silently searching another population.
+
 ### Authentication
 
 Via AI uses OAuth 2.0 through WorkOS AuthKit, with standard MCP resource-server discovery.
@@ -299,6 +313,7 @@ These manage Via workspace data and settings, including lists, networks, follows
 | `create_target_list`         | Create a Target List with a name, an optional goal and optional starting members.                       |
 | `update_target_list`         | Rename a Target List, change its goal, or add a note to its activity.                                   |
 | `run_target_list_audit`      | Check how well you are connected to a Target List's members and keep them followed.                     |
+| `set_team_default_network`   | Set the selected Team's default Network for fresh automatic searches.                                   |
 | `create_saved_network`       | Save a group of people as a named Network from a result, a list of people or a file.                    |
 | `update_saved_network`       | Add, remove or move people in one of your saved Networks, or rename it.                                 |
 | `import_connections`         | Import LinkedIn connections from a file or pasted profiles, for you or a named person.                  |
