@@ -207,6 +207,13 @@ Via operator accounts also see one record-correction tool, `change_data` (look u
 preview, submit, check, undo, pause and resume a correction); it is listed and callable only
 while the account holds operator access, and never appears for other accounts.
 
+Opening the first page of an expired prior search can rerun that saved search
+once with current access, under the same account and its original Team and
+Networks. Later pages, sorting, filtering and ordinary resource reads do not
+rerun it. If a selected person's search has expired, Via returns fresh People
+results so you can select a person again; it does not choose from an old row ID.
+If the saved search is unavailable, run the original request again.
+
 ### Authentication
 
 Via AI uses OAuth 2.0 through WorkOS AuthKit, with standard MCP resource-server discovery.
@@ -273,8 +280,8 @@ none of them lists the hinted employer.
 | `explore_person_network`        | See the people a selected person knows whom you can reach, optionally filtered by role.                                                                         |
 | `read_target_lists`             | Browse your Target Lists, saved results, and their targets and activity.                                                                                        |
 | `render_network_result`         | Display a completed People or Companies result.                                                                                                                 |
-| `read_network_result_page`      | Read more rows from a result, or check whether it has finished computing.                                                                                       |
-| `open_selected_person_pathways` | Verify introduction routes and relationship evidence for one person on a saved result.                                                                          |
+| `read_network_result_page`      | Read rows or progress from a saved search; reopen an expired first page when available.                                                                         |
+| `open_selected_person_pathways` | Read a selected person's introduction routes; an expired prior search returns fresh people to select again.                                                     |
 | `read_relationship_evidence`    | Read brief relationship facts or full detail for selected people, including connector preview second legs with verified and missing coverage.                   |
 
 ### Actions
