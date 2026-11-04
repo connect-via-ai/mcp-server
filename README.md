@@ -87,7 +87,7 @@ Via enforces the applicable confirmation requirements. The connector does not se
 In Via's account menu, choose **Configure agent → MCP**, then click the
 **Onboard your agent** pill at the top of the page.
 The MCP tab has setup steps, the server URL, and expandable instructions for each client.
-The same pill is also available in **Knowledge → Connect where you work** and **Extensions**.
+The same pill is also available in **Integrations** and **Extensions**.
 Paste the copied request into Claude, ChatGPT, Codex, Grok Bot, or Meta Muse.
 The public [agent setup guide](https://app.connectvia.ai/get-started.md) gives each client
 its own connection steps and requires an authenticated profile check before reporting success.
