@@ -16,6 +16,12 @@ Via enforces the applicable confirmation requirements. The connector does not se
   relationship are different facts; missing relationship evidence stays unknown.
 - **Company search**: Find companies by name, domain or ordinary search language,
   with employee count, industries and Access when available.
+  For an owner-authorized XLSX, CSV or TSV file already stored in Via,
+  `company_file_source.columns` selects associated name, website/domain and
+  company LinkedIn columns together, preserving each source row. Conflicting
+  identifiers remain ambiguous; an unresolved company is distinct from a known
+  company without an authorized path. This does not read files or chat history
+  from the assistant's client.
 - **Access on every row**: Every person or company result carries a compact summary of how
   well you can reach them -- no extra query required.
 - **Pathways**: Select a person from a result to open the routes connecting you to them,
@@ -282,21 +288,21 @@ none of them lists the hinted employer.
 
 ### Read-only queries
 
-| Tool                            | Description                                                                                                                                                     |
-| ------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `run_network_query`             | Find People or Companies using your network and optional company columns from files stored in Via, with Access on each row and Pathways from a selected person. |
-| `get_authenticated_user`        | Read your Via profile and your Terms/onboarding status.                                                                                                         |
-| `list_teams`                    | List your Teams, including your personal Team, and see which one Via is working in.                                                                             |
-| `read_outreach_handoffs`        | List the email hand-offs you queued in Via for your own agent to write, or read one with its full brief and draft.                                              |
-| `get_writing_profile`           | Read your own writing profile, including your intro email instructions, remembered wording and custom parts.                                                    |
-| `read_saved_network`            | Read one of your saved Networks and its members.                                                                                                                |
-| `summarize_results`             | Summarize a result, saved Network or Target List by company, role, industry, seniority or location.                                                             |
-| `explore_person_network`        | See the people a selected person knows whom you can reach, optionally filtered by role.                                                                         |
-| `read_target_lists`             | Browse your Target Lists, saved results, and their targets and activity.                                                                                        |
-| `render_network_result`         | Display a completed People or Companies result.                                                                                                                 |
-| `read_network_result_page`      | Read rows or progress from a saved search; reopen an expired first page when available.                                                                         |
-| `open_selected_person_pathways` | Read a selected person's introduction routes; an expired prior search returns fresh people to select again.                                                     |
-| `read_relationship_evidence`    | Read brief relationship facts or full detail for selected people, including connector preview second legs with verified and missing coverage.                   |
+| Tool                            | Description                                                                                                                                                          |
+| ------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `run_network_query`             | Find People or Companies with Access using your network; company searches can join identifier columns from files stored in Via, while selected people open Pathways. |
+| `get_authenticated_user`        | Read your Via profile and your Terms/onboarding status.                                                                                                              |
+| `list_teams`                    | List your Teams, including your personal Team, and see which one Via is working in.                                                                                  |
+| `read_outreach_handoffs`        | List the email hand-offs you queued in Via for your own agent to write, or read one with its full brief and draft.                                                   |
+| `get_writing_profile`           | Read your own writing profile, including your intro email instructions, remembered wording and custom parts.                                                         |
+| `read_saved_network`            | Read one of your saved Networks and its members.                                                                                                                     |
+| `summarize_results`             | Summarize a result, saved Network or Target List by company, role, industry, seniority or location.                                                                  |
+| `explore_person_network`        | See the people a selected person knows whom you can reach, optionally filtered by role.                                                                              |
+| `read_target_lists`             | Browse your Target Lists, saved results, and their targets and activity.                                                                                             |
+| `render_network_result`         | Display a completed People or Companies result.                                                                                                                      |
+| `read_network_result_page`      | Read rows or progress from a saved search; reopen an expired first page when available.                                                                              |
+| `open_selected_person_pathways` | Read a selected person's introduction routes; an expired prior search returns fresh people to select again.                                                          |
+| `read_relationship_evidence`    | Read brief relationship facts or full detail for selected people, including connector preview second legs with verified and missing coverage.                        |
 
 ### Actions
 
