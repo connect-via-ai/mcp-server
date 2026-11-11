@@ -297,7 +297,7 @@ none of them lists the hinted employer.
 | `get_writing_profile`           | Read your own writing profile, including your intro email instructions, remembered wording and custom parts.                                                         |
 | `read_saved_network`            | Read one of your saved Networks and its members.                                                                                                                     |
 | `summarize_results`             | Summarize a result, saved Network or Target List by company, role, industry, seniority or location.                                                                  |
-| `explore_person_network`        | See the people a selected person knows whom you can reach, optionally filtered by role.                                                                              |
+| `create_slack_embed_link`       | Create a short-lived view link to one person's introduction paths for a chat app's side panel.                                                                       |
 | `read_target_lists`             | Browse your Target Lists, saved results, and their targets and activity.                                                                                             |
 | `render_network_result`         | Display a completed People or Companies result.                                                                                                                      |
 | `read_network_result_page`      | Read rows or progress from a saved search; reopen an expired first page when available.                                                                              |
@@ -315,6 +315,7 @@ These manage Via workspace data and settings, including lists, networks, follows
 | `draft_intro`                | Write or rewrite an email asking a connection to introduce you, saved as a draft in Via and never sent. |
 | `capture_to_dossier`         | Save notes, emails or research to the private dossiers of the people and companies they mention.        |
 | `delete_capture`             | Delete something saved to Via, with every dossier entry it filed.                                       |
+| `explore_person_network`     | See the people a selected person knows whom you can reach, optionally filtered by role.                 |
 | `refine_network_result`      | Filter, sort, trim, group or re-rank a result into a new result, keeping the original.                  |
 | `create_target_list`         | Create a Target List with a name, an optional goal and optional starting members.                       |
 | `update_target_list`         | Rename a Target List, change its goal, or add a note to its activity.                                   |
@@ -333,7 +334,6 @@ These manage Via workspace data and settings, including lists, networks, follows
 | `add_target_list_members`    | Add people or companies to a Target List after you confirm the change.                                  |
 | `remove_target_list_members` | Remove people or companies from a Target List after you confirm the change.                             |
 | `archive_target_list`        | Archive a Target List after you confirm the change.                                                     |
-| `save_target_list_radar`     | Save radar criteria and cadence on a Target List after you confirm them.                                |
 | `delete_saved_network`       | Delete one of your saved Networks after you confirm the change.                                         |
 | `unfollow_research`          | Stop following a company or person for research after you confirm the change.                           |
 | `set_active_icp`             | Set, clear or switch the ideal customer profile that guides your searches after you confirm it.         |
