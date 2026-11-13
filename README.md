@@ -41,8 +41,11 @@ Via enforces the applicable confirmation requirements. The connector does not se
   just its displayed page. After confirmation, the authenticated MCP response
   includes the canonical CSV as an embedded file and retains the private download
   link. A compatible client can save the file without a browser session. Opening
-  the download link in a browser still requires signing in to Via. Exporting a
-  file does not send it to another person or confirm delivery by the client.
+  the download link in a browser requires signing in as the exporting person in
+  the same Via account. Files remain available across server restarts. People
+  CSVs use the same suggested connectors as People tables, including their batched
+  connector projection. Exporting never sends the file to another person or confirms
+  client delivery.
 - **Target lists**: Save a complete People or Companies result, reopen a saved list,
   and review its targets, next actions, and history. Saved lists show their latest
   recorded Access while background checks update it. Opening a list also shows its
