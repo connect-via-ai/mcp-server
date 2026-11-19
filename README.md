@@ -344,6 +344,12 @@ These manage Via workspace data and settings, including lists, networks, follows
 
 ## Usage Examples
 
+For a connections CSV attached in Claude, read the file in Claude and pass its
+contents as `csv_text` (up to 131,072 characters). Keep `network_owner_query`
+if the connections belong to someone else. `attachment_id` refers to a file
+already uploaded to Via, not a path on the client's filesystem. For a larger
+file, use Via's file upload rather than truncating the CSV.
+
 When creating a Target List from results, select all matching rows or choose
 individual rows as its starting members. A result link alone does not add them.
 Narrow the results first to preserve a filter or limit, and choose quiet tending
