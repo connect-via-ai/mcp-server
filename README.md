@@ -350,6 +350,11 @@ if the connections belong to someone else. `attachment_id` refers to a file
 already uploaded to Via, not a path on the client's filesystem. For a larger
 file, use Via's file upload rather than truncating the CSV.
 
+To test without a customer account, run `pytest -q tests/test_mcp_csv_dummy_account.py`.
+The test sends a two-row CSV through `/mcp` as a synthetic uploader and reads
+back the named owner's relationships from disposable local PostgreSQL. It does
+not require a Claude login or exercise Claude's attachment picker.
+
 When creating a Target List from results, select all matching rows or choose
 individual rows as its starting members. A result link alone does not add them.
 Narrow the results first to preserve a filter or limit, and choose quiet tending
