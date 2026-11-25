@@ -222,10 +222,11 @@ If the saved search is unavailable, run the original request again.
 
 Saved Networks may be owned by your active Team: use `owner_team_id` and an
 `operation_key` with `create_saved_network`, then the returned
-`team-network:UUID` key with `update_saved_network`. Team managers can add and
-remove canonical people in batches; add/remove steps use separate operation
-keys. `set_team_default_network` previews the exact authorized target and needs
-confirmation before saving it.
+`team-network:UUID` key with `update_saved_network`. Active Team members can
+create Team Networks and add canonical people in batches; Team managers can
+remove people, rename or delete Team Networks, and change the Team default. Add
+and remove steps use separate operation keys. `set_team_default_network`
+previews the exact authorized target and needs confirmation before saving it.
 
 Only a fresh search without an explicit lens adopts the active Team's default
 Network, at first degree. With no Team default it uses Personal at both degrees.
