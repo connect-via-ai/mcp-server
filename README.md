@@ -298,6 +298,7 @@ none of them lists the hinted employer.
 | `get_writing_profile`           | Read your own writing profile, including your intro email instructions, remembered wording and custom parts.                                                         |
 | `read_saved_network`            | Read one of your saved Networks and its members.                                                                                                                     |
 | `summarize_results`             | Summarize a result, saved Network or Target List by company, role, industry, seniority or location.                                                                  |
+| `read_target_list_access`       | See who can open a Target List: its owners, collaborators, pending invites and public link.                                                                          |
 | `create_slack_embed_link`       | Create a short-lived view link to one person's introduction paths for a chat app's side panel.                                                                       |
 | `read_target_lists`             | Browse your Target Lists, saved results, and their targets and activity.                                                                                             |
 | `render_network_result`         | Display a completed People or Companies result.                                                                                                                      |
@@ -318,7 +319,7 @@ These manage Via workspace data and settings, including lists, networks, follows
 | `delete_capture`             | Delete something saved to Via, with every dossier entry it filed.                                       |
 | `explore_person_network`     | See the people a selected person knows whom you can reach, optionally filtered by role.                 |
 | `refine_network_result`      | Filter, sort, trim, group or re-rank a result into a new result, keeping the original.                  |
-| `create_target_list`         | Create a Target List with a name, an optional goal and optional starting members.                       |
+| `create_target_list`         | Create an editable Target List with a name, an optional goal and optional starting members.             |
 | `update_target_list`         | Rename a Target List, change its goal, or add a note to its activity.                                   |
 | `run_target_list_audit`      | Check how well you are connected to a Target List's members and keep them followed.                     |
 | `set_team_default_network`   | Set the selected Team's default Network for fresh automatic searches.                                   |
@@ -335,11 +336,13 @@ These manage Via workspace data and settings, including lists, networks, follows
 | `add_target_list_members`    | Add people or companies to a Target List after you confirm the change.                                  |
 | `remove_target_list_members` | Remove people or companies from a Target List after you confirm the change.                             |
 | `archive_target_list`        | Archive a Target List after you confirm the change.                                                     |
+| `share_target_list`          | Share a Target List by email, or with a join link for a Personal list, after you confirm it.            |
+| `remove_target_list_access`  | Remove a collaborator or revoke a pending invite on a Target List after you confirm the change.         |
 | `delete_saved_network`       | Delete one of your saved Networks after you confirm the change.                                         |
 | `unfollow_research`          | Stop following a company or person for research after you confirm the change.                           |
 | `set_active_icp`             | Set, clear or switch the ideal customer profile that guides your searches after you confirm it.         |
 | `set_watcher_paused`         | Pause or resume one of your monitored automations after you confirm the change.                         |
-| `save_result_as_target_list` | Save a People or Companies result as a Target List without starting outreach.                           |
+| `save_result_as_target_list` | Save a People or Companies result as a read-only snapshot without starting outreach.                    |
 
 <!-- END GENERATED TOOLS -->
 
