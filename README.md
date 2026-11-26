@@ -265,7 +265,7 @@ The companion is optional. Where exposed by your connection, `get_mcp_status`
 reports its identity and version compatibility without installation instructions. Downloads remain a user choice in
 Via's setup card; the connector does not require a skill installation to operate.
 
-Skill version `2026.10.20.1` and plugin version `1.0.18` use the declared workflow
+Skill version `2026.11.26.1` and plugin version `1.0.19` use the declared workflow
 tools. The companion keeps other requested sources separate from Via's results.
 It reads viewer-to-person evidence in batches and verifies introduction-route legs
 through selected-Person Pathways. Missing evidence remains unknown.
@@ -294,6 +294,7 @@ none of them lists the hinted employer.
 | `run_network_query`             | Find People or Companies with Access using your network; company searches can join identifier columns from files stored in Via, while selected people open Pathways. |
 | `get_authenticated_user`        | Read your Via profile and your Terms/onboarding status.                                                                                                              |
 | `list_teams`                    | List your Teams, including your personal Team, and see which one Via is working in.                                                                                  |
+| `list_networks`                 | List the Networks you can use in the Team Via is working in, and that Team's default Network.                                                                        |
 | `read_outreach_handoffs`        | List the email hand-offs you queued in Via for your own agent to write, or read one with its full brief and draft.                                                   |
 | `get_writing_profile`           | Read your own writing profile, including your intro email instructions, remembered wording and custom parts.                                                         |
 | `read_saved_network`            | Read one of your saved Networks and its members.                                                                                                                     |
@@ -335,6 +336,7 @@ These manage Via workspace data and settings, including lists, networks, follows
 | `export_results`             | Export a result or a Target List's targets as a CSV file and private download link.                     |
 | `add_target_list_members`    | Add people or companies to a Target List after you confirm the change.                                  |
 | `remove_target_list_members` | Remove people or companies from a Target List after you confirm the change.                             |
+| `set_target_list_networks`   | Choose which Networks a Target List draws its people from, after you confirm the change.                |
 | `archive_target_list`        | Archive a Target List after you confirm the change.                                                     |
 | `share_target_list`          | Share a Target List by email, or with a join link for a Personal list, after you confirm it.            |
 | `remove_target_list_access`  | Remove a collaborator or revoke a pending invite on a Target List after you confirm the change.         |
@@ -422,7 +424,10 @@ The connector starts in the organization you chose when you signed in. Ask for
 `list_teams` to see every Team you belong to, including your personal Team; it marks
 the Team Via is working in. `switch_team` shows a preview first and switches only
 after you confirm. The choice persists across sessions and clients for your account.
-After a switch, every result starts with "Working in Team: <name>". If you lose
+When you belong to more than one Team, every result starts with "Working in Team:
+<name>". `list_networks` lists the saved, shared and Team Networks of the Team Via is
+working in, with the key each one uses in a query or Target List. A sign-in that names no
+organization works in your default Team, the same one the Via web app opens. If you lose
 membership in the Team you switched to, the switch is dropped and the next result says
 so once. Reconnecting the connector and picking a different organization does not clear a
 switch; call `switch_team` to change it. The Via web app's team selection is separate and is not
