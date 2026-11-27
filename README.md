@@ -265,7 +265,7 @@ The companion is optional. Where exposed by your connection, `get_mcp_status`
 reports its identity and version compatibility without installation instructions. Downloads remain a user choice in
 Via's setup card; the connector does not require a skill installation to operate.
 
-Skill version `2026.11.26.1` and plugin version `1.0.19` use the declared workflow
+Skill version `2026.11.26.2` and plugin version `1.0.20` use the declared workflow
 tools. The companion keeps other requested sources separate from Via's results.
 It reads viewer-to-person evidence in batches and verifies introduction-route legs
 through selected-Person Pathways. Missing evidence remains unknown.
@@ -299,6 +299,8 @@ none of them lists the hinted employer.
 | `get_writing_profile`           | Read your own writing profile, including your intro email instructions, remembered wording and custom parts.                                                         |
 | `read_saved_network`            | Read one of your saved Networks and its members.                                                                                                                     |
 | `summarize_results`             | Summarize a result, saved Network or Target List by company, role, industry, seniority or location.                                                                  |
+| `explore_person_network`        | See the people a selected person knows whom you can reach, optionally filtered by role.                                                                              |
+| `refine_network_result`         | Filter, sort, trim, group or re-rank a result into a new result, keeping the original.                                                                               |
 | `read_target_list_access`       | See who can open a Target List: its owners, collaborators, pending invites and public link.                                                                          |
 | `create_slack_embed_link`       | Create a short-lived view link to one person's introduction paths for a chat app's side panel.                                                                       |
 | `read_target_lists`             | Browse your Target Lists, saved results, and their targets and activity.                                                                                             |
@@ -318,8 +320,6 @@ These manage Via workspace data and settings, including lists, networks, follows
 | `draft_intro`                | Write or rewrite an email asking a connection to introduce you, saved as a draft in Via and never sent. |
 | `capture_to_dossier`         | Save notes, emails or research to the private dossiers of the people and companies they mention.        |
 | `delete_capture`             | Delete something saved to Via, with every dossier entry it filed.                                       |
-| `explore_person_network`     | See the people a selected person knows whom you can reach, optionally filtered by role.                 |
-| `refine_network_result`      | Filter, sort, trim, group or re-rank a result into a new result, keeping the original.                  |
 | `create_target_list`         | Create an editable Target List with a name, an optional goal and optional starting members.             |
 | `update_target_list`         | Rename a Target List, change its goal, or add a note to its activity.                                   |
 | `run_target_list_audit`      | Check how well you are connected to a Target List's members and keep them followed.                     |
@@ -329,7 +329,7 @@ These manage Via workspace data and settings, including lists, networks, follows
 | `import_connections`         | Import LinkedIn connections from a file or pasted profiles, for you or a named person.                  |
 | `focus_dossier_proofs`       | Bring matching proofs forward in one person's dossier.                                                  |
 | `pin_dossier_proofs`         | Pin matching proofs at the top of one person's dossier.                                                 |
-| `forget_dossier_proofs`      | Permanently remove matching proofs from one person's dossier.                                           |
+| `forget_dossier_proofs`      | Permanently remove matching proofs from one person's dossier, after you confirm which ones.             |
 | `follow_for_research`        | Follow a company or person to receive research updates on a cadence you choose.                         |
 | `update_agent_settings`      | Change your network agent's mission, watched topics, or how often it looks and reports.                 |
 | `remove_network_result_rows` | Remove matching rows from a result after you confirm the change.                                        |
