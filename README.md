@@ -295,6 +295,8 @@ none of them lists the hinted employer.
 | `get_authenticated_user`        | Read your Via profile and your Terms/onboarding status.                                                                                                                  |
 | `list_teams`                    | List your Teams, including your personal Team, and see which one Via is working in.                                                                                      |
 | `list_networks`                 | List the Networks you can use in the Team Via is working in, and that Team's default Network.                                                                            |
+| `resolve`                       | Look up people, companies, roles, places, or industries and return their Via IDs.                                                                                        |
+| `run_network`                   | Search reachable people, companies, connectors, roles, or industries across your Via Networks.                                                                           |
 | `read_outreach_handoffs`        | List the email hand-offs you queued in Via for your own agent to write, or read one with its full brief and draft.                                                       |
 | `get_writing_profile`           | Read your own writing profile, including your intro email instructions, remembered wording and custom parts.                                                             |
 | `read_saved_network`            | Read one of your saved Networks and its members.                                                                                                                         |
@@ -334,7 +336,7 @@ These manage Via workspace data and settings, including lists, networks, follows
 | `update_agent_settings`      | Change your network agent's mission, watched topics, or how often it looks and reports.                 |
 | `remove_network_result_rows` | Remove matching rows from a result after you confirm the change.                                        |
 | `export_results`             | Export a result or a Target List's targets as a CSV file and private download link.                     |
-| `add_target_list_members`    | Add people or companies to a Target List after you confirm the change.                                  |
+| `add_target_list_members`    | Add people or companies to a Target List.                                                               |
 | `remove_target_list_members` | Remove people or companies from a Target List after you confirm the change.                             |
 | `set_target_list_networks`   | Choose which Networks a Target List draws its people from, after you confirm the change.                |
 | `archive_target_list`        | Archive a Target List after you confirm the change.                                                     |
