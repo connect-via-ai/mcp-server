@@ -305,6 +305,7 @@ none of them lists the hinted employer.
 | `refine_network_result`         | Filter, sort, trim, group or re-rank a result into a new result, keeping the original.                                                                               |
 | `read_target_list_access`       | See who can open a Target List: its owners, collaborators, pending invites and public link.                                                                          |
 | `create_slack_embed_link`       | Create a short-lived view link to one person's introduction paths for a chat app's side panel.                                                                       |
+| `read_saved_workflows`          | Read your saved Via workflows, schedules, durable runs, and active reply watches in the active Team.                                                                 |
 | `read_target_lists`             | Browse your Target Lists, saved results, and their targets and activity.                                                                                             |
 | `render_network_result`         | Display a completed People or Companies result.                                                                                                                      |
 | `read_network_result_page`      | Read rows or progress from a saved search; reopen an expired first page when available.                                                                              |
@@ -315,39 +316,40 @@ none of them lists the hinted employer.
 
 These manage Via workspace data and settings, including lists, networks, follows and result views. Some actions delete or replace data and require confirmation. They do not send outreach messages.
 
-| Tool                         | Description                                                                                                  |
-| ---------------------------- | ------------------------------------------------------------------------------------------------------------ |
-| `switch_team`                | Switch the Team Via works in, after a preview you confirm, and keep that choice across sessions.             |
-| `complete_outreach_handoff`  | Mark a queued email hand-off as drafted or skipped once your agent has handled it.                           |
-| `draft_intro`                | Write or rewrite an email asking a connection to introduce you, saved as a draft in Via and never sent.      |
-| `capture_to_dossier`         | Save notes, emails or research to the private dossiers of the people and companies they mention.             |
-| `delete_capture`             | Delete something saved to Via, with every dossier entry it filed.                                            |
-| `stage_csv`                  | Stage a CSV file or mint a private Via upload link to get an attachment ID for searches, lists, and imports. |
-| `create_target_list`         | Create an editable Target List with a name, an optional goal and optional starting members.                  |
-| `update_target_list`         | Rename a Target List, change its goal, or add a note to its activity.                                        |
-| `run_target_list_audit`      | Check how well you are connected to a Target List's members and keep them followed.                          |
-| `set_team_default_network`   | Set the selected Team's default Network for fresh automatic searches.                                        |
-| `create_saved_network`       | Save a group of people as a named Network from a result, a list of people or a file.                         |
-| `update_saved_network`       | Add, remove or move people in one of your saved Networks, or rename it.                                      |
-| `import_connections`         | Import LinkedIn connections from a file or pasted profiles, for you or a named person.                       |
-| `focus_dossier_proofs`       | Bring matching proofs forward in one person's dossier.                                                       |
-| `pin_dossier_proofs`         | Pin matching proofs at the top of one person's dossier.                                                      |
-| `forget_dossier_proofs`      | Permanently remove matching proofs from one person's dossier, after you confirm which ones.                  |
-| `follow_for_research`        | Follow a company or person to receive research updates on a cadence you choose.                              |
-| `update_agent_settings`      | Change your network agent's mission, watched topics, or how often it looks and reports.                      |
-| `remove_network_result_rows` | Remove matching rows from a result after you confirm the change.                                             |
-| `export_results`             | Export a result or a Target List's targets as a CSV file and private download link.                          |
-| `add_target_list_members`    | Add people or companies to a Target List.                                                                    |
-| `remove_target_list_members` | Remove people or companies from a Target List after you confirm the change.                                  |
-| `set_target_list_networks`   | Choose which Networks a Target List draws its people from, after you confirm the change.                     |
-| `archive_target_list`        | Archive a Target List after you confirm the change.                                                          |
-| `share_target_list`          | Share a Target List by email, or with a join link for a Personal list, after you confirm it.                 |
-| `remove_target_list_access`  | Remove a collaborator or revoke a pending invite on a Target List after you confirm the change.              |
-| `delete_saved_network`       | Delete one of your saved Networks after you confirm the change.                                              |
-| `unfollow_research`          | Stop following a company or person for research after you confirm the change.                                |
-| `set_active_icp`             | Set, clear or switch the ideal customer profile that guides your searches after you confirm it.              |
-| `set_watcher_paused`         | Pause or resume one of your monitored automations after you confirm the change.                              |
-| `save_result_as_target_list` | Save a People or Companies result as a read-only snapshot without starting outreach.                         |
+| Tool                         | Description                                                                                                       |
+| ---------------------------- | ----------------------------------------------------------------------------------------------------------------- |
+| `switch_team`                | Switch the Team Via works in, after a preview you confirm, and keep that choice across sessions.                  |
+| `complete_outreach_handoff`  | Mark a queued email hand-off as drafted or skipped once your agent has handled it.                                |
+| `draft_intro`                | Write or rewrite an email asking a connection to introduce you, saved as a draft in Via and never sent.           |
+| `capture_to_dossier`         | Save notes, emails or research to the private dossiers of the people and companies they mention.                  |
+| `delete_capture`             | Delete something saved to Via, with every dossier entry it filed.                                                 |
+| `stage_csv`                  | Stage a CSV file or mint a private Via upload link to get an attachment ID for searches, lists, and imports.      |
+| `create_target_list`         | Create an editable Target List with a name, an optional goal and optional starting members.                       |
+| `update_target_list`         | Rename a Target List, change its goal, or add a note to its activity.                                             |
+| `run_target_list_audit`      | Check how well you are connected to a Target List's members and keep them followed.                               |
+| `set_team_default_network`   | Set the selected Team's default Network for fresh automatic searches.                                             |
+| `create_saved_network`       | Save a group of people as a named Network from a result, a list of people or a file.                              |
+| `update_saved_network`       | Add, remove or move people in one of your saved Networks, or rename it.                                           |
+| `import_connections`         | Import LinkedIn connections from a file or pasted profiles, for you or a named person.                            |
+| `focus_dossier_proofs`       | Bring matching proofs forward in one person's dossier.                                                            |
+| `pin_dossier_proofs`         | Pin matching proofs at the top of one person's dossier.                                                           |
+| `forget_dossier_proofs`      | Permanently remove matching proofs from one person's dossier, after you confirm which ones.                       |
+| `follow_for_research`        | Follow a company or person to receive research updates on a cadence you choose.                                   |
+| `update_agent_settings`      | Change your network agent's mission, watched topics, or how often it looks and reports.                           |
+| `remove_network_result_rows` | Remove matching rows from a result after you confirm the change.                                                  |
+| `export_results`             | Export a result or a Target List's targets as a CSV file and private download link.                               |
+| `add_target_list_members`    | Add people or companies to a Target List.                                                                         |
+| `remove_target_list_members` | Remove people or companies from a Target List after you confirm the change.                                       |
+| `set_target_list_networks`   | Choose which Networks a Target List draws its people from, after you confirm the change.                          |
+| `archive_target_list`        | Archive a Target List after you confirm the change.                                                               |
+| `share_target_list`          | Share a Target List by email, or with a join link for a Personal list, after you confirm it.                      |
+| `remove_target_list_access`  | Remove a collaborator or revoke a pending invite on a Target List after you confirm the change.                   |
+| `delete_saved_network`       | Delete one of your saved Networks after you confirm the change.                                                   |
+| `unfollow_research`          | Stop following a company or person for research after you confirm the change.                                     |
+| `set_active_icp`             | Set, clear or switch the ideal customer profile that guides your searches after you confirm it.                   |
+| `set_watcher_paused`         | Pause or resume one of your monitored automations after you confirm the change.                                   |
+| `manage_saved_workflow`      | Run a saved Via workflow, propose or control its schedules, answer waiting steps, or reopen active reply watches. |
+| `save_result_as_target_list` | Save a People or Companies result as a read-only snapshot without starting outreach.                              |
 
 <!-- END GENERATED TOOLS -->
 
