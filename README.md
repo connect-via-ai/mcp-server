@@ -66,8 +66,8 @@ Via enforces the applicable confirmation requirements. The connector does not se
   Resolver outages still fail without creating a List.
   Existing mixed Lists remain unchanged.
   To find People **at companies in a saved Company List**, use
-  `run_network_query` with `deliverable: "people"` and
-  `company_lists: ["List name or id"]`. All currently readable Company members
+  `run_network` with `show: "people"` and
+  `to: {"lists": ["List name or id"]}`. All currently readable Company members
   constrain the employers, and a People List contributes each member's current
   employer; a preview is not the population. When the call names no
   `network_sources`, Via searches the List's shared networks by their stored keys
@@ -276,9 +276,10 @@ explicit user approval. The connector remains available without the companion.
 ## Tools
 
 Every tool publishes the same readable name in `title` and `annotations.title`.
-`run_network_query.network_scope` explicitly declares its object type and retains
-its referenced schema for network-source and relationship constraints.
-A person in `network_sources` may carry their employer's `domain` or `company` name
+`run_network` accepts `from` (network scopes, degree, strength), `to` (people, companies,
+roles, functions, seniority, titles, any_of, industries, locations, countries, stages,
+headcount bounds, past_companies, lists), `show` (`people|companies|connectors|roles|industries`),
+`attachment_id` (from `stage_csv`), and `handle`/`offset` for paging.
 beside `name`; it only picks among people with that name and says which one it picked.
 The hint matches the current employer first, then any other current or past position in
 that person's own work history. When the name still matches several people, the question
@@ -291,7 +292,7 @@ none of them lists the hinted employer.
 
 | Tool                            | Description                                                                                                                                                          |
 | ------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `run_network_query`             | Find People or Companies with Access using your network; company searches can join identifier columns from files stored in Via, while selected people open Pathways. |
+| `run_network`                   | Search reachable people, companies, connectors, roles, or industries across your Via Networks.                                                                       |
 | `get_authenticated_user`        | Read your Via profile and your Terms/onboarding status.                                                                                                              |
 | `list_teams`                    | List your Teams, including your personal Team, and see which one Via is working in.                                                                                  |
 | `list_networks`                 | List the Networks you can use in the Team Via is working in, and that Team's default Network.                                                                        |
@@ -377,7 +378,7 @@ watched topics and cadence together.
 **User prompt:** "How am I connected to people at Stripe? I'm looking for warm
 introductions."
 
-**What happens:** Claude calls `run_network_query` once for people at Stripe and answers
+**What happens:** Claude calls `run_network` once for people at Stripe and answers
 from the returned rows. Each row carries an Access summary -- how well you can reach that
 person today. If you ask to browse or interact with the result, Claude displays that same
 saved result without repeating the search. Selecting a promising person in the interactive
@@ -388,8 +389,8 @@ one, such as shared work history or email activity.
 
 **User prompt:** "Look up john.smith@acme.com and tell me how we're connected."
 
-**What happens:** Claude calls `run_network_query` once with `deliverable: "people"` and
-`person_identifiers: ["john.smith@acme.com"]` for that exact person. The row carries their
+**What happens:** Claude calls `run_network` once with `show: "people"` and
+`to: {"people": [{"name": "john.smith@acme.com"}]}` for that exact person. The row carries their
 Access summary and likely introducers; select the row to open their Pathways, showing
 the strongest route in along with its supporting evidence.
 
@@ -403,7 +404,7 @@ without repeating the search.
 
 **User prompt:** "Compare Stripe and HubSpot by how well my network can reach them."
 
-**What happens:** Claude calls `run_network_query` once with a Companies result and the
+**What happens:** Claude calls `run_network` once with a Companies result and the
 2 named targets. It answers from each company's Access summary and reports unresolved
 or incomplete results separately. You can ask to display the same result or explicitly
 save it as a Target List. Saving does not start outreach.
@@ -455,7 +456,7 @@ changed.
 - **Pathways input error:** Correct the indicated fields before another call.
   Copy the returned People result link and selected person row handle exactly;
   remove unsupported fields. For a Companies result, request People with
-  `run_network_query` and preserve the original filters and Networks. Do not
+  `run_network` and preserve the original filters and Networks. Do not
   repeat a permanent error unchanged. If the result has expired,
   follow its search-again guidance. Temporary retrieval failures stay separate
   from invalid selections; retry a temporary failure at most once, then stop
