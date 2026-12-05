@@ -270,9 +270,9 @@ skills (**Account Research**, **Warm Market Map**, **Connector Asks**, **Pre-Mee
 one-step setup.
 
 Both are available once you're signed in at [app.connectvia.ai](https://app.connectvia.ai):
-open the **Agent** panel, choose **Labs**, and use the **Downloads** section of
-the **Via for Claude** card. The plugin installs by uploading its ZIP in Claude's
-**Customize -> Plugins**; the skill unzips alongside your custom connector.
+open **Configure agent → MCP** (under **Claude plugin & workflow skills**, or in the
+**Downloads** section of the **Via for Claude** card). The plugin installs by uploading
+its ZIP in Claude's **Customize -> Plugins**; standalone skills unzip alongside your custom connector.
 
 The companion is optional. Where exposed by your connection, `get_mcp_status`
 reports its identity and version compatibility without installation instructions. Downloads remain a user choice in
