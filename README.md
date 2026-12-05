@@ -14,8 +14,11 @@ Via enforces the applicable confirmation requirements. The connector does not se
   function, seniority, location, email or LinkedIn URL. Preserve all supplied
   constraints in one query. An exact identity match and a qualifying network
   relationship are different facts; missing relationship evidence stays unknown.
-- **Company search**: Find companies by name, domain or ordinary search language,
-  with employee count, industries and Access when available.
+- **Company search & Market Map**: Find companies by name, domain or ordinary search language,
+  with employee count, industries and Access when available. In interactive MCP Apps clients,
+  switch any Companies result between **Table** and **Market Map** to see accounts grouped by
+  industry or reachability tier with a warm-vs-cold coverage bar, reachability filters,
+  one-click drill-down into connected people, and Target List saving.
   For an owner-authorized XLSX, CSV or TSV file already stored in Via,
   `company_file_source.columns` selects associated name, website/domain and
   company LinkedIn columns together, preserving each source row. Conflicting
@@ -85,9 +88,11 @@ Via enforces the applicable confirmation requirements. The connector does not se
   intro email instructions and remembered wording, and write or rewrite an email
   asking a connection to introduce you. Each intro is saved as a draft in Via;
   nothing is sent, and the connector only reads your own profile and drafts.
-- **Prompt suggestions**: The connector publishes starting prompts, including
-  a guided walkthrough available from your client's prompt or resource picker.
-  The reviewed walkthrough ships with each server release.
+- **Prompt suggestions & workflow skills**: The connector publishes starting prompts, including
+  a guided walkthrough and six opinionated network workflows (**Account Research**,
+  **Warm Market Map**, **Connector Asks**, **Pre-Meeting Brief**, **Customer & Portfolio Check-in**,
+  and **Backchannel Context**) available from your client's prompt picker and bundled in the
+  official Via Claude plugin. Every workflow guide ships with each server release.
 
 ## Setup
 
@@ -259,7 +264,10 @@ Via publishes an official **Network Workflow** skill that teaches the assistant 
 typed query per request, read the Access summary already on each row, and open Pathways
 only from a selected person. Ordinary requests use Via's returned data. Interactive
 requests render the retained result without another query or duplicate tables.
-The **Via** plugin bundles that skill with the connector for one-step setup.
+The **Via** plugin bundles the **Network Workflow** skill plus six ready-to-run workflow
+skills (**Account Research**, **Warm Market Map**, **Connector Asks**, **Pre-Meeting Brief**,
+**Customer & Portfolio Check-in**, and **Backchannel Context**) alongside the connector for
+one-step setup.
 
 Both are available once you're signed in at [app.connectvia.ai](https://app.connectvia.ai):
 open the **Agent** panel, choose **Labs**, and use the **Downloads** section of
@@ -270,7 +278,7 @@ The companion is optional. Where exposed by your connection, `get_mcp_status`
 reports its identity and version compatibility without installation instructions. Downloads remain a user choice in
 Via's setup card; the connector does not require a skill installation to operate.
 
-Skill version `2026.11.26.2` and plugin version `1.0.20` use the declared workflow
+Skill version `2026.11.26.2` and plugin version `1.1.0` use the declared workflow
 tools. The companion keeps other requested sources separate from Via's results.
 It reads viewer-to-person evidence in batches and verifies introduction-route legs
 through selected-Person Pathways. Missing evidence remains unknown.
