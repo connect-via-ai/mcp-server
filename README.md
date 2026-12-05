@@ -89,11 +89,13 @@ Via enforces the applicable confirmation requirements. The connector does not se
   intro email instructions and remembered wording, and write or rewrite an email
   asking a connection to introduce you. Each intro is saved as a draft in Via;
   nothing is sent, and the connector only reads your own profile and drafts.
-- **Prompt suggestions & workflow skills**: The connector publishes starting prompts, including
-  a guided walkthrough and six opinionated network workflows (**Account Research**,
-  **Warm Market Map**, **Connector Asks**, **Pre-Meeting Brief**, **Customer & Portfolio Check-in**,
-  and **Backchannel Context**) available from your client's prompt picker and bundled in the
-  official Via Claude plugin. Every workflow guide ships with each server release.
+- **Built-in skills & prompts**: The MCP server publishes the **Network Workflow** skill
+  plus six opinionated network workflows (**Account Research**, **Warm Market Map**,
+  **Connector Asks**, **Pre-Meeting Brief**, **Customer & Portfolio Check-in**, and
+  **Backchannel Context**) directly over MCP (`io.modelcontextprotocol/skills` for clients
+  supporting Skills over MCP, and `prompts/list` for every MCP client) — no separate plugin
+  or ZIP install is required. Every workflow guide stays current automatically with each
+  server release.
 
 ## Setup
 
@@ -261,23 +263,30 @@ To let your AI agent do this setup for you, paste this request into it:
 
 ## Companion skill / plugin
 
-Via publishes an official **Network Workflow** skill that teaches the assistant to use one
-typed query per request, read the Access summary already on each row, and open Pathways
-only from a selected person. Ordinary requests use Via's returned data. Interactive
-requests render the retained result without another query or duplicate tables.
-The **Via** plugin bundles the **Network Workflow** skill plus six ready-to-run workflow
-skills (**Account Research**, **Warm Market Map**, **Connector Asks**, **Pre-Meeting Brief**,
-**Customer & Portfolio Check-in**, and **Backchannel Context**) alongside the connector for
-one-step setup.
+Via serves the official **Network Workflow** skill and six ready-to-run workflow skills
+(**Account Research**, **Warm Market Map**, **Connector Asks**, **Pre-Meeting Brief**,
+**Customer & Portfolio Check-in**, and **Backchannel Context**) directly from the MCP
+server via the `io.modelcontextprotocol/skills` extension (`skills/list`, `skills/get`,
+`resources/read` on `skill://` URIs, and `resources/directory/read`) as well as standard
+MCP prompts. Clients that support Skills over MCP (such as Claude, Claude Code, and VS Code)
+discover and load these skills on demand automatically when you connect — no ZIP download
+or manual install is required, and updates arrive automatically with each server release.
 
-Both are available once you're signed in at [app.connectvia.ai](https://app.connectvia.ai):
-open **Configure agent → MCP** (under **Claude plugin & workflow skills**, or in the
-**Downloads** section of the **Via for Claude** card). The plugin installs by uploading
-its ZIP in Claude's **Customize -> Plugins**; standalone skills unzip alongside your custom connector.
+The **Network Workflow** skill teaches the assistant to use one typed query per request,
+read the Access summary already on each row, and open Pathways only from a selected person.
+Ordinary requests use Via's returned data; interactive requests render the retained result
+without another query or duplicate tables.
 
-The companion is optional. Where exposed by your connection, `get_mcp_status`
-reports its identity and version compatibility without installation instructions. Downloads remain a user choice in
-Via's setup card; the connector does not require a skill installation to operate.
+For local or offline setups that still prefer a file archive, the optional **Via** plugin
+and standalone skill ZIPs remain available once you're signed in at
+[app.connectvia.ai](https://app.connectvia.ai) in the **Downloads** section of the
+**Via for Claude** card. The plugin installs by uploading its ZIP in Claude's
+**Customize -> Plugins**; standalone skills unzip alongside your custom connector.
+
+The companion archive is optional. Where exposed by your connection, `get_mcp_status`
+reports its identity and version compatibility without installation instructions. Downloads
+remain a user choice in Via's setup card; the connector does not require a local skill
+installation to operate.
 
 Skill version `2026.11.26.2` and plugin version `1.1.0` use the declared workflow
 tools. The companion keeps other requested sources separate from Via's results.
