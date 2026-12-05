@@ -16,9 +16,10 @@ Via enforces the applicable confirmation requirements. The connector does not se
   relationship are different facts; missing relationship evidence stays unknown.
 - **Company search & Market Map**: Find companies by name, domain or ordinary search language,
   with employee count, industries and Access when available. In interactive MCP Apps clients,
-  switch any Companies result between **Table** and **Market Map** to see accounts grouped by
-  industry or reachability tier with a warm-vs-cold coverage bar, reachability filters,
-  one-click drill-down into connected people, and Target List saving.
+  switch any Companies result between **Table** and **Market Map** to view a proportional
+  **Landscape** bento logo wall or a 2D **Matrix** (Industry × Reachability tier) with warmth-coded
+  logo tiles, a live hover connector inspector, reachability filters, one-click drill-down into
+  connected people, and Target List saving.
   For an owner-authorized XLSX, CSV or TSV file already stored in Via,
   `company_file_source.columns` selects associated name, website/domain and
   company LinkedIn columns together, preserving each source row. Conflicting
