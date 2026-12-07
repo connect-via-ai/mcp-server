@@ -74,13 +74,13 @@ Via enforces the applicable confirmation requirements. The connector does not se
   `to: {"lists": ["List name or id"]}`. All currently readable Company members
   constrain the employers, and a People List contributes each member's current
   employer; a preview is not the population. When the call names no
-  `network_sources`, Via searches the List's shared networks by their stored keys
+  `from.networks`, Via searches the List's shared networks by their stored keys
   and says so first ("Searched through: ... (shared on <List>)"); a shared network
   you cannot open is left out and named, and with none left Via searches your network. If fewer than 10
   direct matches come back and no degree was asked for, the same call also searches
   one warm or good introducer away and reports "N direct, M via one introducer".
-  Use `any_of` for alternative role criteria. By contrast, `lists` selects members
-  **on** Lists of the requested result kind.
+  Use `to.any_of` for alternative role criteria, or `to.titles` for literal title words.
+  By contrast, `to.lists` selects members **on** Lists of the requested result kind.
   Already-supported empty Company saves retain Company kind and their source Networks.
 - **Email hand-offs**: Your agent can list queued email briefs, read one and mark
   it drafted or skipped. Your separate mail tool owns the draft and send; Via
@@ -471,9 +471,9 @@ changed.
 - **Results still running:** Continue reading the same result. Pending or failed work does
   not mean that your network has no matches.
 - **Invalid inputs:** Correct only the named fields, preserve every requested
-  filter and network, and retry once. Use JSON arrays, `name_query` for a person,
-  `companies` for employers, `person_identifiers` for emails or profile URLs, and
-  `domains` for company domains. Unambiguous corrections are disclosed in
+  filter and network, and retry once. Use JSON arrays, `to.people` for people,
+  emails, or profile URLs, and `to.companies` for employers or company domains.
+  Unambiguous corrections are disclosed in
   `structuredContent.coercions` and warnings; conflicting inputs need clarification.
 - **Pathways input error:** Correct the indicated fields before another call.
   Copy the returned People result link and selected person row handle exactly;
