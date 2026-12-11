@@ -221,12 +221,9 @@ without MCP Apps support may list them, and their descriptions name the tool to 
 to refresh its connection to see the updated tool list. Expanded server profiles
 can provide supplemental tools; the table below describes the default interface.
 
-Opening the first page of an expired prior search can rerun that saved search
-once with current access, under the same account and its original Team and
-Networks. Later pages, sorting, filtering and ordinary resource reads do not
-rerun it. If a selected person's search has expired, Via returns fresh People
-results so you can select a person again; it does not choose from an old row ID.
-If the saved search is unavailable, run the original request again.
+Reading, displaying, or selecting a person from a result never reruns its search.
+If the result has expired, run a new search to get current results. Select a
+person from those results rather than reusing an old row ID.
 
 Saved Networks may be owned by your active Team: use `owner_team_id` and an
 `operation_key` with `create_saved_network`, then the returned
@@ -331,7 +328,7 @@ none of them lists the hinted employer.
 | `read_saved_workflows`          | Read your saved Via workflows, schedules, durable runs, and active reply watches in the active Team.                                          |
 | `read_target_lists`             | Browse your Target Lists, saved results, and their targets and activity.                                                                      |
 | `render_network_result`         | Display a completed People or Companies result.                                                                                               |
-| `read_network_result_page`      | Read rows or progress from a saved search; reopen an expired first page when available.                                                       |
+| `read_network_result_page`      | Read rows or progress from a saved search without running a new search.                                                                       |
 | `open_selected_person_pathways` | Read introduction routes for one or up to 25 selected people, starting with your selected Networks plus top other ways in.                    |
 | `read_relationship_evidence`    | Read brief relationship facts or full detail for selected people, including connector preview second legs with verified and missing coverage. |
 
