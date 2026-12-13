@@ -306,6 +306,10 @@ that person's own work history. When the name still matches several people, the 
 lists each with their title, company, LinkedIn URL and id to retry with, and says when
 none of them lists the hinted employer.
 
+For a two-hop People result, `access_connector` names the person on the winning
+route when their identity is available. The two edge scores describe that
+route, not the number of mutual connections.
+
 <!-- BEGIN GENERATED TOOLS (scripts/render_mcp_public_readme.py) -->
 
 ### Read-only queries
