@@ -82,6 +82,20 @@ Via enforces the applicable confirmation requirements. The connector does not se
   Use `to.any_of` for alternative role criteria, or `to.titles` for literal title words.
   By contrast, `to.lists` selects members **on** Lists of the requested result kind.
   Already-supported empty Company saves retain Company kind and their source Networks.
+- **Seniority**: Broad two-hop People searches default to Director and above.
+  Direct-only searches and searches for specific people do not use that default.
+  In `run_network`, use `to: {"seniority": ["junior"]}` for junior roles or
+  `to: {"seniority": ["junior", "mid", "senior"]}` for individual contributor
+  levels. `entry` and `ic` are not searchable levels. A search with only
+  unsupported levels is refused. For mixed levels, check `not_found.words`
+  for unapplied terms. Use `to: {"include_all_levels": true}` for all levels.
+- **Relationship details**: Use `read_relationship_evidence` with `detail: "full"`
+  and `perspective: "connector_to_target"` to check introducers on a People
+  result. On a Pathway, the default returns both hops. Where enabled, the
+  `relationship` field includes dated shared employers and evidence types.
+  To see more mutuals, repeat the same request with `mutual_offset` set to
+  the fact's `mutual_page.next_offset`. Stop when it is null. Each page covers
+  up to 25 connections. A missing name still counts toward the total.
 - **Email hand-offs**: Your agent can list queued email briefs, read one and mark
   it drafted or skipped. Your separate mail tool owns the draft and send; Via
   never sends email. The connector only sees your own queued hand-offs.
@@ -314,27 +328,27 @@ route, not the number of mutual connections.
 
 ### Read-only queries
 
-| Tool                            | Description                                                                                                                                         |
-| ------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `run_network`                   | Search reachable people, companies, connectors, roles, or industries across your Via Networks.                                                      |
-| `get_authenticated_user`        | Read your Via profile, onboarding status and network readiness.                                                                                     |
-| `list_teams`                    | List your Teams, including your personal Team, and see which one Via is working in.                                                                 |
-| `list_networks`                 | List the Networks you can use in the Team Via is working in, and that Team's default Network.                                                       |
-| `resolve`                       | Look up people, companies, roles, places, or industries and return their Via IDs.                                                                   |
-| `read_outreach_handoffs`        | List the email hand-offs you queued in Via for your own agent to write, or read one with its full brief and draft.                                  |
-| `get_writing_profile`           | Read your own writing profile, including your intro email instructions, remembered wording and custom parts.                                        |
-| `read_saved_network`            | Read one of your saved Networks and its members.                                                                                                    |
-| `summarize_results`             | Summarize a result, saved Network or Target List by company, role, industry, seniority or location.                                                 |
-| `explore_person_network`        | See the people a selected person knows whom you can reach, optionally filtered by role.                                                             |
-| `refine_network_result`         | Filter, sort, trim, group or re-rank a result into a new result, keeping the original.                                                              |
-| `read_target_list_access`       | See who can open a Target List: its owners, collaborators, pending invites and public link.                                                         |
-| `create_slack_embed_link`       | Create a short-lived view link to one person's introduction paths for a chat app's side panel.                                                      |
-| `read_saved_workflows`          | Read your saved Via workflows, schedules, durable runs, and active reply watches in the active Team.                                                |
-| `read_target_lists`             | Browse your Target Lists, saved results, and their targets and activity.                                                                            |
-| `render_network_result`         | Display a completed People or Companies result.                                                                                                     |
-| `read_network_result_page`      | Read rows or progress from a saved search without running a new search.                                                                             |
-| `open_selected_person_pathways` | Read introduction routes for one or up to 25 selected people, starting with your selected Networks plus top other ways in.                          |
-| `read_relationship_evidence`    | Read direct relationship facts for People or both hops of a Pathway, including confirmed LinkedIn connections and more mutual names in full detail. |
+| Tool                            | Description                                                                                                                                   |
+| ------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------- |
+| `run_network`                   | Search reachable people, companies, connectors, roles, or industries across your Via Networks.                                                |
+| `get_authenticated_user`        | Read your Via profile, onboarding status and network readiness.                                                                               |
+| `list_teams`                    | List your Teams, including your personal Team, and see which one Via is working in.                                                           |
+| `list_networks`                 | List the Networks you can use in the Team Via is working in, and that Team's default Network.                                                 |
+| `resolve`                       | Look up people, companies, roles, places, or industries and return their Via IDs.                                                             |
+| `read_outreach_handoffs`        | List the email hand-offs you queued in Via for your own agent to write, or read one with its full brief and draft.                            |
+| `get_writing_profile`           | Read your own writing profile, including your intro email instructions, remembered wording and custom parts.                                  |
+| `read_saved_network`            | Read one of your saved Networks and its members.                                                                                              |
+| `summarize_results`             | Summarize a result, saved Network or Target List by company, role, industry, seniority or location.                                           |
+| `explore_person_network`        | See the people a selected person knows whom you can reach, optionally filtered by role.                                                       |
+| `refine_network_result`         | Filter, sort, trim, group or re-rank a result into a new result, keeping the original.                                                        |
+| `read_target_list_access`       | See who can open a Target List: its owners, collaborators, pending invites and public link.                                                   |
+| `create_slack_embed_link`       | Create a short-lived view link to one person's introduction paths for a chat app's side panel.                                                |
+| `read_saved_workflows`          | Read your saved Via workflows, schedules, durable runs, and active reply watches in the active Team.                                          |
+| `read_target_lists`             | Browse your Target Lists, saved results, and their targets and activity.                                                                      |
+| `render_network_result`         | Display a completed People or Companies result.                                                                                               |
+| `read_network_result_page`      | Read rows or progress from a saved search without running a new search.                                                                       |
+| `open_selected_person_pathways` | Read introduction routes for one or up to 25 selected people, starting with your selected Networks plus top other ways in.                    |
+| `read_relationship_evidence`    | Read People or Pathway relationships, including confirmed LinkedIn connections, shared employment and mutual names with paging where enabled. |
 
 ### Actions
 
