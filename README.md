@@ -2,11 +2,7 @@
 
 # Via AI MCP Server
 
-Via AI's MCP server gives AI assistants read-only access to your professional network --
-finding people and companies, and showing how well-connected you are to each one, through
-natural conversation. It also exposes explicit workspace actions for lists, networks,
-follows, research settings, result views and exports. Some actions delete or replace data;
-Via enforces the applicable confirmation requirements. The connector does not send outreach.
+Via AI's MCP server gives AI assistants access to your professional network, so they can find people and companies and show how well connected you are to each one, all through natural conversation. It also lets them make changes in your Via workspace: creating, editing, sharing and deleting lists and networks, importing connections, exporting results, and choosing which companies and people Via researches for you. Deleting, archiving, sharing or exporting your lists, networks, results and saved notes asks for your confirmation first. Other changes, including edits and changes to a saved workflow's schedule, run when you ask for them. The connector drafts introduction emails but never sends outreach or intro emails for you. Via emails invites when you confirm sharing a list, and sends separate list-brief notifications to a list's recipients according to the list's notification settings.
 
 ## Features
 
@@ -98,7 +94,7 @@ Via enforces the applicable confirmation requirements. The connector does not se
   up to 25 connections. A missing name still counts toward the total.
 - **Email hand-offs**: Your agent can list queued email briefs, read one and mark
   it drafted or skipped. Your separate mail tool owns the draft and send; Via
-  never sends email. The connector only sees your own queued hand-offs.
+  never sends intro or outreach emails. The connector only sees your own queued hand-offs.
 - **Intro emails**: Your agent can read your own writing profile, including your
   intro email instructions and remembered wording, and write or rewrite an email
   asking a connection to introduce you. Each intro is saved as a draft in Via;
@@ -129,7 +125,6 @@ availability depends on the client and account; the guide reports unsupported se
 For typed navigation, use `open agent MCP` or `go to the MCP tab`.
 `MCP panel` still refers to the existing connector-status panel, not the setup tab.
 
-The guide is published from `ui-chat/public/get-started.md` through the existing UI release.
 The static server returns both baked and published Markdown files as
 `text/plain; charset=utf-8`, independently of the host MIME database, so external
 clients can read the guide instead of receiving a binary download.
@@ -314,7 +309,7 @@ Every tool publishes the same readable name in `title` and `annotations.title`.
 roles, functions, seniority, titles, any_of, industries, locations, countries, stages,
 headcount bounds, past_companies, lists), `show` (`people|companies|connectors|roles|industries`),
 `attachment_id` (from `stage_csv`), and `handle`/`offset` for paging.
-beside `name`; it only picks among people with that name and says which one it picked.
+When you name a person, you can add their employer's `domain` or `company` name beside `name`; it only picks among people with that name and says which one it picked.
 The hint matches the current employer first, then any other current or past position in
 that person's own work history. When the name still matches several people, the question
 lists each with their title, company, LinkedIn URL and id to retry with, and says when
@@ -398,11 +393,6 @@ contents as `csv_text` (up to 131,072 characters). Keep `network_owner_query`
 if the connections belong to someone else. `attachment_id` refers to a file
 already uploaded to Via, not a path on the client's filesystem. For a larger
 file, use Via's file upload rather than truncating the CSV.
-
-To test without a customer account, run `pytest -q tests/test_mcp_csv_dummy_account.py`.
-The test sends a two-row CSV through `/mcp` as a synthetic uploader and reads
-back the named owner's relationships from disposable local PostgreSQL. It does
-not require a Claude login or exercise Claude's attachment picker.
 
 When creating a Target List from results, select all matching rows or choose
 individual rows as its starting members. A result link alone does not add them.
@@ -516,5 +506,5 @@ changed.
 
 ## Support
 
-- **Email:** help@connectvia.ai
+- **Email:** support@connectvia.ai
 - **Website:** [connectvia.ai](https://www.connectvia.ai)
