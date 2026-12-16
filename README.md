@@ -16,12 +16,12 @@ Via AI's MCP server gives AI assistants access to your professional network, so 
   **Landscape** bento logo wall or a 2D **Matrix** (Industry × Reachability tier) with warmth-coded
   logo tiles, a live hover connector inspector, reachability filters, one-click drill-down into
   connected people, and Target List saving.
-  For an owner-authorized XLSX, CSV or TSV file already stored in Via,
-  `company_file_source.columns` selects associated name, website/domain and
-  company LinkedIn columns together, preserving each source row. Conflicting
-  identifiers remain ambiguous; an unresolved company is distinct from a known
-  company without an authorized path. This does not read files or chat history
-  from the assistant's client.
+  For an XLSX, CSV or TSV file you can open that is already uploaded to Via,
+  `company_file_source.columns` selects the matching name, website/domain and
+  company LinkedIn columns together, keeping each source row. Conflicting
+  identifiers stay ambiguous, and a company Via cannot identify is reported
+  separately from a known company you have no route to. This does not read files
+  or chat history from the assistant's client.
 - **Access on every row**: Every person or company result carries a compact summary of how
   well you can reach them -- no extra query required.
 - **Pathways**: Select a person from a result to open the routes connecting you to them,
@@ -33,38 +33,30 @@ Via AI's MCP server gives AI assistants access to your professional network, so 
   Identities, relationship direction, evidence status, and missing coverage remain
   explicit. `factoid_count` counts returned facts; `total_factoid_count` and
   `factoids_truncated` show when more are available. Request `detail: "full"` for
-  all published facts, or use `row_ids` to select up to 200 retained people.
+  all published facts, or use `row_ids` to select up to 200 people from a saved result.
   Without `row_ids`, `limit` defaults to 25. Brief and full modes cover the same
   selected people. Another connected app can consume this payload; this read does
   not update your CRM or send email.
-- **CSV exports**: Export the complete retained result or saved Target List, not
-  just its displayed page. After confirmation, the authenticated MCP response
-  includes the canonical CSV as an embedded file and retains the private download
-  link. A compatible client can save the file without a browser session. Opening
-  the download link in a browser requires signing in as the exporting person in
-  the same Via account. Files remain available across server restarts. People
-  CSVs use the same suggested connectors as People tables, including their batched
-  connector projection. Exporting never sends the file to another person or confirms
-  client delivery.
+- **CSV exports**: Export the complete saved result or Target List, not just its
+  displayed page. After you confirm, the response includes the CSV as an embedded
+  file and a private download link. A compatible client can save the file without
+  a browser session. Opening the download link in a browser requires signing in
+  as the person who exported it, in the same Via account. The file stays available
+  for later download. People CSVs list the same suggested connectors as People
+  tables. Exporting never sends the file to another person or confirms client
+  delivery.
 - **Target lists**: Save a complete People or Companies result, reopen a saved list,
   and review its targets, next actions, and history. Saved lists show their latest
   recorded Access while background checks update it. Opening a list also shows its
   saved Networks, source identities, and relationship rules; it does not change the
   Networks selected for your search or start another Access query. Saving never
   starts outreach.
-  MCP tools use `read_target_list_workspace`, `write_target_list_workspace`,
-  and `target_list_id`. Target List action names also use `target_list`.
-  Existing integrations using `read_campaign_workspace`, `write_campaign_workspace`,
-  `save_network_result_campaign`, original action names, or `campaign_id` remain
-  supported with the same permissions and confirmation requirements. Those calls
-  retain their existing result fields; newly discovered calls use the target-list contract.
-  People and Company Lists stay separate: mixed or opposite-kind additions return
-  `target_list_target_kind_mismatch` in structured error data without changing the List.
-  The human reply names the destination kind, suggests a matching-kind target list,
-  and says nothing was saved; internal codes stay out of the refusal text. Company Lists can
-  retain unresolved source targets even when no canonical company is found.
-  Resolver outages still fail without creating a List.
-  Existing mixed Lists remain unchanged.
+  People and Company Lists stay separate: adding the other kind of target, or a
+  mix, returns `target_list_target_kind_mismatch` in the structured error and
+  leaves the List unchanged. The reply names the List's kind, suggests a List of
+  the matching kind, and says nothing was saved. Company Lists can keep source
+  companies that Via could not identify. If company lookup is temporarily
+  unavailable, no List is created. Existing mixed Lists remain unchanged.
   To find People **at companies in a saved Company List**, use
   `run_network` with `show: "people"` and
   `to: {"lists": ["List name or id"]}`. All currently readable Company members
@@ -87,7 +79,7 @@ Via AI's MCP server gives AI assistants access to your professional network, so 
   for unapplied terms. Use `to: {"include_all_levels": true}` for all levels.
 - **Relationship details**: Use `read_relationship_evidence` with `detail: "full"`
   and `perspective: "connector_to_target"` to check introducers on a People
-  result. On a Pathway, the default returns both hops. Where enabled, the
+  result. On a Pathway, the default returns both hops. When available, the
   `relationship` field includes dated shared employers and evidence types.
   To see more mutuals, repeat the same request with `mutual_offset` set to
   the fact's `mutual_page.next_offset`. Stop when it is null. Each page covers
@@ -100,12 +92,13 @@ Via AI's MCP server gives AI assistants access to your professional network, so 
   asking a connection to introduce you. Each intro is saved as a draft in Via;
   nothing is sent, and the connector only reads your own profile and drafts.
 - **Built-in skills & prompts**: The MCP server publishes the **Network Workflow** skill
-  plus six opinionated network workflows (**Account Research**, **Warm Market Map**,
+  plus six network workflows (**Account Research**, **Warm Market Map**,
   **Connector Asks**, **Pre-Meeting Brief**, **Customer & Portfolio Check-in**, and
-  **Backchannel Context**) directly over MCP (`io.modelcontextprotocol/skills` for clients
-  supporting Skills over MCP, and `prompts/list` for every MCP client) — no separate plugin
-  or ZIP install is required. Every workflow guide stays current automatically with each
-  server release.
+  **Backchannel Context**) directly over MCP: as skills (`io.modelcontextprotocol/skills`)
+  for clients that support Skills over MCP, and as prompts (`prompts/list`) for every MCP
+  client. `prompts/list` also offers five quick-start prompts, such as finding who can
+  introduce you to a company. No separate plugin or ZIP install is required, and every
+  workflow guide stays current automatically with each server release.
 
 ## Setup
 
@@ -122,13 +115,8 @@ The pill copies the same universal prompt from every entry point.
 Copying the request does not connect an account or authorize access. Custom-connector
 availability depends on the client and account; the guide reports unsupported setup steps.
 
-For typed navigation, use `open agent MCP` or `go to the MCP tab`.
-`MCP panel` still refers to the existing connector-status panel, not the setup tab.
-
-The static server returns both baked and published Markdown files as
-`text/plain; charset=utf-8`, independently of the host MIME database, so external
-clients can read the guide instead of receiving a binary download.
-It can be fetched without a Via session. Private data and MCP tools still require OAuth.
+The guide can be fetched without signing in. Your data and Via's tools still
+require you to sign in to Via.
 
 ### Prerequisites
 
@@ -212,7 +200,7 @@ checks the connection.
 Add Via as a custom MCP connector using `https://mcp.connectvia.ai/mcp`, then
 complete the existing Via sign-in. Claude and ChatGPT use the same server URL,
 authentication and tool catalog. Custom connector availability depends on your
-client and account. Public directory publication is a separate release step.
+client and account. Via is not yet listed in ChatGPT's app directory.
 
 ### Shared tool interface
 
@@ -227,8 +215,7 @@ Ordinary requests return data. An explicit request to display or interact with a
 result opens that saved result in the Via App, without another search. App
 controls have four additional helpers that only the interactive view calls; hosts
 without MCP Apps support may list them, and their descriptions name the tool to use instead. Your client may need
-to refresh its connection to see the updated tool list. Expanded server profiles
-can provide supplemental tools; the table below describes the default interface.
+to refresh its connection to see the updated tool list.
 
 Reading, displaying, or selecting a person from a result never reruns its search.
 If the result has expired, run a new search to get current results. Select a
@@ -237,17 +224,17 @@ person from those results rather than reusing an old row ID.
 Saved Networks may be owned by your active Team: use `owner_team_id` and an
 `operation_key` with `create_saved_network`, then the returned
 `team-network:UUID` key with `update_saved_network`. Active Team members can
-create Team Networks and add canonical people in batches; Team managers can
+create Team Networks and add people in batches; Team managers can
 remove people, rename or delete Team Networks, and change the Team default. Add
 and remove steps use separate operation keys. `set_team_default_network`
-previews the exact authorized target and needs confirmation before saving it.
+previews the exact Network it will set and needs confirmation before saving it.
 
 Only a fresh search without an explicit lens adopts the active Team's default
 Network, at first degree. With no Team default it uses Personal at both degrees.
-Explicit scopes, source-off choices, named/list/result Networks, authored degree
-rules and saved-result continuations keep their own scope. Changing a default
-does not rewrite prior results. An unavailable default read stops the fresh
-search instead of silently searching another population.
+A search that names its own Networks, Lists, results or connection degrees, or
+continues a saved result, keeps its own scope. Changing a default does not
+rewrite prior results. If Via cannot read the Team default, the fresh search
+stops instead of silently searching a different set of people.
 
 ### Authentication
 
@@ -273,15 +260,16 @@ Via serves the official **Network Workflow** skill and six ready-to-run workflow
 (**Account Research**, **Warm Market Map**, **Connector Asks**, **Pre-Meeting Brief**,
 **Customer & Portfolio Check-in**, and **Backchannel Context**) directly from the MCP
 server via the `io.modelcontextprotocol/skills` extension (`skills/list`, `skills/get`,
-`resources/read` on `skill://` URIs, and `resources/directory/read`) as well as standard
-MCP prompts. Clients that support Skills over MCP (such as Claude, Claude Code, and VS Code)
+`resources/read` on `skill://` URIs, and `resources/directory/read`). The six workflows
+are also standard MCP prompts, alongside five quick-start prompts, for 11 prompts in
+`prompts/list`. Clients that support Skills over MCP (such as Claude, Claude Code, and VS Code)
 discover and load these skills on demand automatically when you connect — no ZIP download
 or manual install is required, and updates arrive automatically with each server release.
 
 The **Network Workflow** skill teaches the assistant to use one typed query per request,
 read the Access summary already on each row, and open Pathways only from a selected person.
-Ordinary requests use Via's returned data; interactive requests render the retained result
-without another query or duplicate tables.
+Ordinary requests use Via's returned data; interactive requests display the saved result
+without another query or a duplicate table.
 
 For local or offline setups that still prefer a file archive, the optional **Via** plugin
 and standalone skill ZIPs remain available once you're signed in at
@@ -289,18 +277,15 @@ and standalone skill ZIPs remain available once you're signed in at
 **Via for Claude** card. The plugin installs by uploading its ZIP in Claude's
 **Customize -> Plugins**; standalone skills unzip alongside your custom connector.
 
-The companion archive is optional. Where exposed by your connection, `get_mcp_status`
-reports its identity and version compatibility without installation instructions. Downloads
-remain a user choice in Via's setup card; the connector does not require a local skill
-installation to operate.
+The companion archive is optional. Downloads remain your choice in Via's setup card;
+the connector does not need a local skill installation to work.
 
-Skill version `2026.11.26.2` and plugin version `1.1.0` use the declared workflow
-tools. The companion keeps other requested sources separate from Via's results.
-It reads viewer-to-person evidence in batches and verifies introduction-route legs
-through selected-Person Pathways. Missing evidence remains unknown.
-Where compatibility checks are available, earlier skill versions report `update_required`. The assistant explains the version
-mismatch and asks before an update; it does not download or install one without
-explicit user approval. The connector remains available without the companion.
+Skill version `2026.11.26.2` and plugin version `1.1.0` use the tools listed below.
+The companion keeps information from your other sources separate from Via's results.
+It reads relationship evidence for several people at once and checks each step of an
+introduction route through the selected person's Pathways. Missing evidence stays
+unknown. The assistant never downloads or installs a companion update without your
+explicit approval, and the connector keeps working without the companion.
 
 ## Tools
 
@@ -447,30 +432,33 @@ assistant can combine these with separately authorized CRM, prospecting, call-re
 or messaging connectors. Those connectors own their reads, writes and sends; connecting
 Via alone does not grant access to them or to your chat history.
 
-Paste company names or domains for a direct query. File-column references require a file
-already stored in Via with an authorized attachment identifier. They cannot read arbitrary
-files attached to your assistant's chat.
+Paste company names or domains for a direct query. Column references work only for a file
+already uploaded to Via, using its attachment ID. They cannot read arbitrary files attached
+to your assistant's chat.
 
 ## Teams
 
 The connector starts in the organization you chose when you signed in. Ask for
 `list_teams` to see every Team you belong to, including your personal Team; it marks
 the Team Via is working in. `switch_team` shows a preview first and switches only
-after you confirm. The choice persists across sessions and clients for your account.
-When you belong to more than one Team, every result starts with "Working in Team:
+after you confirm. The switch is saved per connected app: it lasts across that app's
+sessions, and your other connected apps (for example, Claude and Codex) each keep their
+own Team. When you belong to more than one Team, every result starts with "Working in Team:
 <name>". `list_networks` lists the saved, shared and Team Networks of the Team Via is
 working in, with the key each one uses in a query or Target List. A sign-in that names no
 organization works in your default Team, the same one the Via web app opens. If you lose
 membership in the Team you switched to, the switch is dropped and the next result says
-so once. Reconnecting the connector and picking a different organization does not clear a
-switch; call `switch_team` to change it. The Via web app's team selection is separate and is not
+so once. Reconnecting the same app keeps its switch, even if you pick a different
+organization when you sign in; call `switch_team` to change it. If your app registers
+with Via again when it reconnects, Via treats it as a new connected app, and it starts in
+the organization you pick. The Via web app's team selection is separate and is not
 changed.
 
 ## Troubleshooting
 
 - **Connection or account issue:** Finish any required Terms/profile steps in Via.
   Reconnect the custom connector if its authorization has expired or you revoked it.
-  `get_authenticated_user` shows your signed-in profile; expanded connections may also expose `get_mcp_status`.
+  `get_authenticated_user` shows your signed-in profile.
 - **Trial ended:** A personal account whose Via trial has ended gets a tool error with
   code `personal_plan_required` and a billing link. Subscribe in Via, then retry.
 - **Results still running:** Continue reading the same result. Pending or failed work does
@@ -503,6 +491,10 @@ changed.
 ## Privacy Policy
 
 [Via AI Privacy Policy](https://www.connectvia.ai/privacy)
+
+## Terms of Service
+
+[Via AI Terms of Service](https://www.connectvia.ai/tos)
 
 ## Support
 
