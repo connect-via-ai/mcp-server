@@ -229,6 +229,10 @@ remove people, rename or delete Team Networks, and change the Team default. Add
 and remove steps use separate operation keys. `set_team_default_network`
 previews the exact Network it will set and needs confirmation before saving it.
 
+To search through a Team or shared Network, pass its complete `key` from
+`list_networks` in `run_network`'s `from.networks`. Keep the `team-network:`
+or `shared:` prefix. Set `from.me` to `false` to exclude your own network.
+
 Only a fresh search without an explicit lens adopts the active Team's default
 Network, at first degree. With no Team default it uses Personal at both degrees.
 A search that names its own Networks, Lists, results or connection degrees, or
