@@ -394,21 +394,26 @@ watched topics and cadence together.
 **User prompt:** "How am I connected to people at Stripe? I'm looking for warm
 introductions."
 
-**What happens:** Claude calls `run_network` once for people at Stripe and answers
-from the returned rows. Each row carries an Access summary -- how well you can reach that
-person today. If you ask to browse or interact with the result, Claude displays that same
-saved result without repeating the search. Selecting a promising person in the interactive
-view opens their Pathways: the routes connecting you to them, with the evidence behind each
-one, such as shared work history or email activity.
+**What happens:** Claude calls `run_network` once for people at Stripe. The first response
+lists each person with how close they are to you (1° or 2°) and who can introduce you.
+Reading the saved result adds each person's Access rating (Strong, Moderate or Light) and
+their full list of introducers, without repeating the search. If you ask to browse or interact
+with the result, Claude displays that same saved result.
+Selecting a promising person in the interactive view opens their Pathways: the routes
+connecting you to them, with the evidence behind each one, such as shared work history or
+email activity.
 
 ### Example 2: Researching a prospect before outreach
 
 **User prompt:** "Look up john.smith@acme.com and tell me how we're connected."
 
 **What happens:** Claude calls `run_network` once with `show: "people"` and
-`to: {"people": [{"name": "john.smith@acme.com"}]}` for that exact person. The row carries their
-Access summary and likely introducers; select the row to open their Pathways, showing
-the strongest route in along with its supporting evidence.
+`to: {"people": [{"name": "john.smith@acme.com"}]}` for that exact person. The row shows
+how close they are to you and who can introduce you; reading the saved result adds their
+Access rating and likely introducers. Select the row to open their Pathways, showing
+the strongest route in along with its supporting evidence. The address in this example
+is a placeholder and returns no match; use a real person's email, LinkedIn URL or name
+to see a result.
 
 To open a Person's Pathways, use the returned People result link and copy
 the selected person's row handle exactly. Do not substitute a person identifier,
@@ -421,9 +426,9 @@ without repeating the search.
 **User prompt:** "Compare Stripe and HubSpot by how well my network can reach them."
 
 **What happens:** Claude calls `run_network` once with a Companies result and the
-2 named targets. It answers from each company's Access summary and reports unresolved
-or incomplete results separately. You can ask to display the same result or explicitly
-save it as a Target List. Saving does not start outreach.
+2 named targets. It then reads the saved result for each company's Access rating and
+introducers, and reports unresolved or incomplete results separately. You can ask to display
+the same result or explicitly save it as a Target List. Saving does not start outreach.
 
 When you ask for a summary of the current result, Via counts the complete
 visible view, including rows beyond its first page. The summary respects the
