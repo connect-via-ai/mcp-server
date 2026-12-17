@@ -247,6 +247,7 @@ stops instead of silently searching a different set of people.
 
 Via AI uses OAuth 2.0 through WorkOS AuthKit, with standard MCP resource-server discovery.
 When you first connect, you'll be redirected to Via AI's login page to authorize access.
+Use the same verified email you use to sign in to your existing Via account.
 If you belong to more than one Via organization, pick the one to connect on that page.
 Tokens are automatically refreshed.
 
