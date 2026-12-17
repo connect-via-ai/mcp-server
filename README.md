@@ -6,6 +6,9 @@ Via AI's MCP server gives AI assistants access to your professional network, so 
 
 ## Features
 
+- **Profile links**: People, companies, and introduction routes link to Via profiles.
+  Results include LinkedIn profiles, company websites, locations, and relationship
+  context when available.
 - **People search**: Find people in your network by name, company, role, title,
   function, seniority, location, email or LinkedIn URL. Preserve all supplied
   constraints in one query. An exact identity match and a qualifying network
