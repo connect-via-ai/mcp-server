@@ -473,6 +473,15 @@ changed.
   `get_authenticated_user` shows your signed-in profile.
 - **Trial ended:** A personal account whose Via trial has ended gets a tool error with
   code `personal_plan_required` and a billing link. Subscribe in Via, then retry.
+- **Reading an error:** Every tool error begins `Error [code]:` and, when there is a
+  next step, ends with `Next:`. The same `code`, and any `retryable`,
+  `retry_after_seconds` or `next_step`, are in `structuredContent`, so a client that
+  reads only one channel still sees them.
+- **Rate limited:** An HTTP 429 response carries a `Retry-After` header and a JSON body
+  with `retry_after_seconds`. Wait that long, then repeat the same call once.
+- **Expired or invalid token:** A 401 response whose `WWW-Authenticate` header includes
+  `error="invalid_token"` means the token you sent was rejected. Reconnect the connector
+  to get a new one. Without that error, no token was sent.
 - **Results still running:** Continue reading the same result. Pending or failed work does
   not mean that your network has no matches.
 - **Invalid inputs:** Correct only the named fields, preserve every requested
