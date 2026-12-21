@@ -383,6 +383,10 @@ Narrow the results first to preserve a filter or limit. Lists created here
 start quiet. Adding members here does not start research on them or change
 an existing list's settings.
 
+When adding specific people or companies to an editable Target List, include
+the search link to limit the addition to that search. If any requested member
+is outside the search, nothing is added.
+
 ### Example 1: Finding warm introductions to a target company
 
 **User prompt:** "How am I connected to people at Stripe? I'm looking for warm
