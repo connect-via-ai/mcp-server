@@ -2,7 +2,7 @@
 
 # Via AI MCP Server
 
-Via AI's MCP server gives AI assistants access to your professional network, so they can find people and companies and show how well connected you are to each one, all through natural conversation. It also lets them make changes in your Via workspace: creating, editing, sharing and deleting lists and networks, importing connections, exporting results, and choosing which companies and people Via researches for you. Deleting, archiving, sharing or exporting your lists, networks, results and saved notes asks for your confirmation first. Other changes, including edits and changes to a saved workflow's schedule, run when you ask for them. The connector drafts introduction emails but never sends outreach or intro emails for you. Via emails invites when you confirm sharing a list, and sends separate list-brief notifications to a list's recipients according to the list's notification settings.
+Via AI's MCP server gives AI assistants access to your professional network, so they can find people and companies and show how well connected you are to each one, all through natural conversation. It also lets them make changes in your Via workspace: creating, editing and deleting lists and networks, importing your connections, saving research notes and exporting results. Before Via deletes or archives a list, network or saved notes, removes rows or list members, or exports results, it shows a preview and waits for you to confirm. Other changes, including edits, run when you ask for them. The connector drafts introduction emails but never sends outreach or intro emails for you. Via sends list-brief notifications to a list's recipients according to the list's notification settings.
 
 ## Features
 
@@ -87,8 +87,8 @@ Via AI's MCP server gives AI assistants access to your professional network, so 
   To see more mutuals, repeat the same request with `mutual_offset` set to
   the fact's `mutual_page.next_offset`. Stop when it is null. Each page covers
   up to 25 connections. A missing name still counts toward the total.
-- **Email hand-offs**: Your agent can list queued email briefs, read one and mark
-  it drafted or skipped. Your separate mail tool owns the draft and send; Via
+- **Intro draft hand-offs**: Your assistant can list the intro drafts you queued
+  inside Via, read one's brief and mark it drafted or skipped. Your separate mail tool owns the draft and send; Via
   never sends intro or outreach emails. The connector only sees your own queued hand-offs.
 - **Intro emails**: Your agent can read your own writing profile, including your
   intro email instructions and remembered wording, and write or rewrite an email
@@ -208,16 +208,18 @@ client and account. Via is not yet listed in ChatGPT's app directory.
 ### Shared tool interface
 
 The default connection exposes your signed-in profile, network search, paging, selected-person Pathways,
-relationship evidence, display, queued-email hand-offs, intro email drafts, and saving notes, emails or
-research to your private dossiers (`delete_capture` undoes one save). Workspace actions are
+relationship evidence, display, queued intro draft hand-offs, intro email drafts, and saving research
+notes you provide to Via's records of the people and companies they mention (`delete_capture` undoes
+one save). Workspace actions are
 individually named and publish their complete input schemas. Related fields and
 bounded bulk selections stay together in one action. Existing permissions and
 confirmation requirements remain enforced by the same Via services.
 
 Ordinary requests return data. An explicit request to display or interact with a
 result opens that saved result in the Via App, without another search. App
-controls have four additional helpers that only the interactive view calls; hosts
-without MCP Apps support may list them, and their descriptions name the tool to use instead. Your client may need
+controls have four additional helpers that only the interactive view calls. Clients
+that do not declare MCP Apps support do not see the three filter and company helpers;
+the save helper stays listed and its description names the tool to use instead. Your client may need
 to refresh its connection to see the updated tool list.
 
 Reading, displaying, or selecting a person from a result never reruns its search.
@@ -227,9 +229,9 @@ person from those results rather than reusing an old row ID.
 Saved Networks may be owned by your active Team: use `owner_team_id` and an
 `operation_key` with `create_saved_network`, then the returned
 `team-network:UUID` key with `update_saved_network`. Active Team members can
-create Team Networks and add people in batches; Team managers can
-remove people, rename or delete Team Networks, and change the Team default. Add
-and remove steps use separate operation keys. `set_team_default_network`
+create Team Networks and add people in batches using `add.operation_key`.
+Team managers can rename or delete Team Networks and change the Team default.
+Use Via directly to remove or move members. `set_team_default_network`
 previews the exact Network it will set and needs confirmation before saving it.
 
 To search through a Team or shared Network, pass its complete `key` from
@@ -288,7 +290,7 @@ and standalone skill ZIPs remain available once you're signed in at
 The companion archive is optional. Downloads remain your choice in Via's setup card;
 the connector does not need a local skill installation to work.
 
-Skill version `2026.11.26.2` and plugin version `1.1.0` use the tools listed below.
+Skill version `2026.12.21.1` and plugin version `1.2.1` use the tools listed below.
 The companion keeps information from your other sources separate from Via's results.
 It reads relationship evidence for several people at once and checks each step of an
 introduction route through the selected person's Pathways. Missing evidence stays
@@ -316,66 +318,54 @@ route, not the number of mutual connections.
 
 ### Read-only queries
 
-| Tool                            | Description                                                                                                                                   |
-| ------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------- |
-| `run_network`                   | Search reachable people, companies, connectors, roles, or industries across your Via Networks.                                                |
-| `get_authenticated_user`        | Read your Via profile, onboarding status and network readiness.                                                                               |
-| `list_teams`                    | List your Teams, including your personal Team, and see which one Via is working in.                                                           |
-| `list_networks`                 | List the Networks you can use in the Team Via is working in, and that Team's default Network.                                                 |
-| `resolve`                       | Look up people, companies, roles, places, or industries and return their Via IDs.                                                             |
-| `read_outreach_handoffs`        | List the email hand-offs you queued in Via for your own agent to write, or read one with its full brief and draft.                            |
-| `get_writing_profile`           | Read your own writing profile, including your intro email instructions, remembered wording and custom parts.                                  |
-| `read_saved_network`            | Read one of your saved Networks and its members.                                                                                              |
-| `summarize_results`             | Summarize a result, saved Network or Target List by company, role, industry, seniority or location.                                           |
-| `explore_person_network`        | See the people a selected person knows whom you can reach, optionally filtered by role.                                                       |
-| `refine_network_result`         | Filter, sort, trim, group or re-rank a result into a new result, keeping the original.                                                        |
-| `read_target_list_access`       | See who can open a Target List: its owners, collaborators, pending invites and public link.                                                   |
-| `create_slack_embed_link`       | Create a short-lived view link to one person's introduction paths for a chat app's side panel.                                                |
-| `read_saved_workflows`          | Read your saved Via workflows, schedules, durable runs, and active reply watches in the active Team.                                          |
-| `read_target_lists`             | Browse your Target Lists, saved results, and their targets and activity.                                                                      |
-| `render_network_result`         | Display a completed People or Companies result.                                                                                               |
-| `read_network_result_page`      | Read rows or progress from a saved search without running a new search.                                                                       |
-| `open_selected_person_pathways` | Read introduction routes for one or up to 25 selected people, starting with your selected Networks plus top other ways in.                    |
-| `read_relationship_evidence`    | Read People or Pathway relationships, including confirmed LinkedIn connections, shared employment and mutual names with paging where enabled. |
+| Tool                            | Description                                                                                                                |
+| ------------------------------- | -------------------------------------------------------------------------------------------------------------------------- |
+| `run_network`                   | Search reachable people, companies, connectors, roles, or industries across your Via Networks.                             |
+| `get_authenticated_user`        | Read your Via profile, onboarding status and network readiness.                                                            |
+| `list_teams`                    | List your Teams, including your personal Team, and see which one Via is working in.                                        |
+| `list_networks`                 | List the Networks you can use in the Team Via is working in, and that Team's default Network.                              |
+| `resolve`                       | Look up people, companies, roles, places, or industries and return their Via IDs.                                          |
+| `read_outreach_handoffs`        | List the intro draft hand-offs you queued in Via for your own assistant to write, or read one with its brief and draft.    |
+| `get_writing_profile`           | Read your own writing profile, including your intro email instructions, remembered wording and custom parts.               |
+| `read_saved_network`            | Read one of your saved Networks and its members.                                                                           |
+| `summarize_results`             | Summarize a result, saved Network or Target List by company, role, industry, seniority or location.                        |
+| `read_saved_workflows`          | Read the saved Via workflows of your active Team, with their schedules and recent runs.                                    |
+| `read_target_lists`             | Browse your Target Lists, saved results, and their targets and activity.                                                   |
+| `render_network_result`         | Display a completed People or Companies result.                                                                            |
+| `read_network_result_page`      | Read rows or progress from a saved search without running a new search.                                                    |
+| `open_selected_person_pathways` | Read introduction routes for one or up to 25 selected people, starting with your selected Networks plus top other ways in. |
+| `read_relationship_evidence`    | Read People or Pathway relationships, including confirmed LinkedIn connections, shared employment and paged mutual names.  |
 
 ### Actions
 
-These manage Via workspace data and settings, including lists, networks, follows and result views. Some actions delete or replace data and require confirmation. They do not send outreach messages.
+These manage Via workspace data and settings, including Target Lists, saved Networks and result views. Some actions delete or replace data and require confirmation. They do not send outreach messages.
 
-| Tool                         | Description                                                                                                       |
-| ---------------------------- | ----------------------------------------------------------------------------------------------------------------- |
-| `switch_team`                | Switch the Team Via works in, after a preview you confirm, and keep that choice across sessions.                  |
-| `complete_outreach_handoff`  | Mark a queued email hand-off as drafted or skipped once your agent has handled it.                                |
-| `draft_intro`                | Write or rewrite an email asking a connection to introduce you, saved as a draft in Via and never sent.           |
-| `capture_to_dossier`         | Save notes, emails or research to the private dossiers of the people and companies they mention.                  |
-| `delete_capture`             | Delete something saved to Via, with every dossier entry it filed.                                                 |
-| `stage_csv`                  | Stage a CSV file or mint a private Via upload link to get an attachment ID for searches, lists, and imports.      |
-| `create_target_list`         | Create an editable Target List with a name, an optional goal and optional starting members.                       |
-| `update_target_list`         | Rename a Target List, change its goal, or add a note to its activity.                                             |
-| `run_target_list_audit`      | Check how well you are connected to a Target List's members and keep them followed.                               |
-| `set_team_default_network`   | Set the selected Team's default Network for fresh automatic searches.                                             |
-| `create_saved_network`       | Save a group of people as a named Network from a result, a list of people or a file.                              |
-| `update_saved_network`       | Add, remove or move people in one of your saved Networks, or rename it.                                           |
-| `import_connections`         | Import LinkedIn connections from a file or pasted profiles, for you or a named person.                            |
-| `focus_dossier_proofs`       | Bring matching proofs forward in one person's dossier.                                                            |
-| `pin_dossier_proofs`         | Pin matching proofs at the top of one person's dossier.                                                           |
-| `forget_dossier_proofs`      | Permanently remove matching proofs from one person's dossier, after you confirm which ones.                       |
-| `follow_for_research`        | Follow a company or person to receive research updates on a cadence you choose.                                   |
-| `update_agent_settings`      | Change your network agent's mission, watched topics, or how often it looks and reports.                           |
-| `remove_network_result_rows` | Remove matching rows from a result after you confirm the change.                                                  |
-| `export_results`             | Export a result or a Target List's targets as a CSV file and private download link.                               |
-| `add_target_list_members`    | Add people or companies to a Target List.                                                                         |
-| `remove_target_list_members` | Remove people or companies from a Target List after you confirm the change.                                       |
-| `set_target_list_networks`   | Choose which Networks a Target List draws its people from, after you confirm the change.                          |
-| `archive_target_list`        | Archive a Target List after you confirm the change.                                                               |
-| `share_target_list`          | Share a Target List by email, or with a join link for a Personal list, after you confirm it.                      |
-| `remove_target_list_access`  | Remove a collaborator or revoke a pending invite on a Target List after you confirm the change.                   |
-| `delete_saved_network`       | Delete one of your saved Networks after you confirm the change.                                                   |
-| `unfollow_research`          | Stop following a company or person for research after you confirm the change.                                     |
-| `set_active_icp`             | Set, clear or switch the ideal customer profile that guides your searches after you confirm it.                   |
-| `set_watcher_paused`         | Pause or resume one of your monitored automations after you confirm the change.                                   |
-| `manage_saved_workflow`      | Run a saved Via workflow, propose or control its schedules, answer waiting steps, or reopen active reply watches. |
-| `save_result_as_target_list` | Save a People or Companies result as a read-only snapshot without starting outreach.                              |
+| Tool                         | Description                                                                                                  |
+| ---------------------------- | ------------------------------------------------------------------------------------------------------------ |
+| `switch_team`                | Switch the Team Via works in, after a preview you confirm, and keep that choice across sessions.             |
+| `complete_outreach_handoff`  | Mark a queued intro draft hand-off as drafted or skipped once your assistant has handled it.                 |
+| `draft_intro`                | Write or rewrite an email asking a connection to introduce you, saved as a draft in Via and never sent.      |
+| `capture_to_dossier`         | Save research notes you provide to the Via records of the people and companies they mention.                 |
+| `delete_capture`             | Delete notes you saved to Via, with every record entry they created.                                         |
+| `stage_csv`                  | Stage a CSV file or mint a private Via upload link to get an attachment ID for searches, lists, and imports. |
+| `explore_person_network`     | See the people a selected person knows whom you can reach, optionally filtered by role.                      |
+| `refine_network_result`      | Filter, sort, trim, group or re-rank a result into a new result, keeping the original.                       |
+| `create_target_list`         | Create an editable Target List with a name, an optional goal and optional starting members.                  |
+| `update_target_list`         | Rename a Target List, change its goal, or add a note to its activity.                                        |
+| `set_team_default_network`   | Set the selected Team's default Network for fresh automatic searches.                                        |
+| `create_saved_network`       | Save a group of people as a named Network from a result, a list of people or a file.                         |
+| `update_saved_network`       | Add people to a saved Network or rename it.                                                                  |
+| `import_connections`         | Import your own or your Team's authorized connection list from a file or pasted profiles.                    |
+| `remove_network_result_rows` | Remove matching rows from a result after you confirm the change.                                             |
+| `export_results`             | Export a result or a Target List's targets as a CSV file and private download link.                          |
+| `add_target_list_members`    | Add people or companies to a Target List.                                                                    |
+| `remove_target_list_members` | Remove people or companies from a Target List after you confirm the change.                                  |
+| `set_target_list_networks`   | Choose which Networks a Target List draws its people from, after you confirm the change.                     |
+| `archive_target_list`        | Archive a Target List after you confirm the change.                                                          |
+| `delete_saved_network`       | Delete one of your saved Networks after you confirm the change.                                              |
+| `set_active_icp`             | Set, clear or switch the ideal customer profile that guides your searches after you confirm it.              |
+| `create_slack_embed_link`    | Create a short-lived view link to one person's introduction paths for a chat app's side panel.               |
+| `save_result_as_target_list` | Save a People or Companies result as a read-only snapshot without starting outreach.                         |
 
 <!-- END GENERATED TOOLS -->
 
@@ -389,9 +379,9 @@ file, use Via's file upload rather than truncating the CSV.
 
 When creating a Target List from results, select all matching rows or choose
 individual rows as its starting members. A result link alone does not add them.
-Narrow the results first to preserve a filter or limit, and choose quiet tending
-to keep the list out of outreach. Agent settings changes save the mission,
-watched topics and cadence together.
+Narrow the results first to preserve a filter or limit. Lists created here
+start quiet. Adding members here does not start research on them or change
+an existing list's settings.
 
 ### Example 1: Finding warm introductions to a target company
 
