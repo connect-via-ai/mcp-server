@@ -461,6 +461,11 @@ with Via again when it reconnects, Via treats it as a new connected app, and it 
 the organization you pick. The Via web app's team selection is separate and is not
 changed.
 
+In the interactive Target Lists directory, **Access** shows how you can view
+each list. Team members can have access without an invitation. A Personal list
+can have multiple managers. **Unknown** means Via could not verify access,
+not that the list is private.
+
 ## Troubleshooting
 
 - **Connection or account issue:** Finish any required Terms/profile steps in Via.
