@@ -111,7 +111,7 @@ In Via's account menu, choose **Configure agent → MCP**, then click the
 **Onboard your agent** pill at the top of the page.
 The MCP tab has setup steps, the server URL, and expandable instructions for each client.
 The same pill is also available in **Integrations** and **Extensions**.
-Paste the copied request into Claude, ChatGPT, Codex, Grok Bot, or Meta Muse.
+Paste the copied request into Antigravity App, Claude, ChatGPT, Codex, Grok Bot, or Meta Muse.
 The public [agent setup guide](https://app.connectvia.ai/get-started.md) gives each client
 its own connection steps and requires an authenticated profile check before reporting success.
 The pill copies the same universal prompt from every entry point.
@@ -124,6 +124,23 @@ require you to sign in to Via.
 ### Prerequisites
 
 - A [Via AI](https://www.connectvia.ai) account
+
+### Antigravity App
+
+After you paste the setup request and your agent adds Via:
+
+1. Refresh the server list in **Plugins → Installed → MCP Servers**. Restart Antigravity if needed.
+   Wait for `via-ai` to appear. This can take a few minutes.
+2. Once `via-ai` appears, click **Authenticate** next to it. Sign in and approve Via in your browser.
+   If prompted, enter the code only in Antigravity's **Enter authorization code** field and click **Submit**. Never paste it into chat.
+3. Wait for Antigravity to reconnect. Then ask **Test my Via connection**.
+   Only a successful `get_authenticated_user` call confirms the connection.
+
+If you tested too early and there are no Via tools yet, refresh the server list and wait for `via-ai` before continuing.
+If Via is already connected, skip setup and ask for the profile check.
+
+The [Antigravity App guide](https://antigravity.google/docs/mcp) explains how to show **MCP Servers**
+in the **Software Engineering** layout if the **Knowledge Work** layout hides it.
 
 ### Claude.ai / Claude Desktop
 
