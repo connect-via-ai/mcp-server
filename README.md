@@ -92,8 +92,11 @@ Via AI's MCP server gives AI assistants access to your professional network, so 
   never sends intro or outreach emails. The connector only sees your own queued hand-offs.
 - **Intro emails**: Your agent can read your own writing profile, including your
   intro email instructions and remembered wording, and write or rewrite an email
-  asking a connection to introduce you. Each intro is saved as a draft in Via;
-  nothing is sent, and the connector only reads your own profile and drafts.
+  asking a connection to introduce you. To draft for a member of your active
+  Team or one of its Networks, set `sender_person_id` to their Via person ID.
+  Via uses their public profile and work history, not their mailbox, notes or
+  writing profile. You own the draft. Edits by draft ID keep the saved sender
+  unless you specify a different one. Nothing is sent.
 - **Built-in skills & prompts**: The MCP server publishes the **Network Workflow** skill
   plus six network workflows (**Account Research**, **Warm Market Map**,
   **Connector Asks**, **Pre-Meeting Brief**, **Customer & Portfolio Check-in**, and
@@ -357,32 +360,32 @@ route, not the number of mutual connections.
 
 These manage Via workspace data and settings, including Target Lists, saved Networks and result views. Some actions delete or replace data and require confirmation. They do not send outreach messages.
 
-| Tool                         | Description                                                                                                  |
-| ---------------------------- | ------------------------------------------------------------------------------------------------------------ |
-| `switch_team`                | Switch the Team Via works in, after a preview you confirm, and keep that choice across sessions.             |
-| `complete_outreach_handoff`  | Mark a queued intro draft hand-off as drafted or skipped once your assistant has handled it.                 |
-| `draft_intro`                | Write or rewrite an email asking a connection to introduce you, saved as a draft in Via and never sent.      |
-| `capture_to_dossier`         | Save research notes you provide to the Via records of the people and companies they mention.                 |
-| `delete_capture`             | Delete notes you saved to Via, with every record entry they created.                                         |
-| `stage_csv`                  | Stage a CSV file or mint a private Via upload link to get an attachment ID for searches, lists, and imports. |
-| `explore_person_network`     | See the people a selected person knows whom you can reach, optionally filtered by role.                      |
-| `refine_network_result`      | Filter, sort, trim, group or re-rank a result into a new result, keeping the original.                       |
-| `create_target_list`         | Create an editable Target List with a name, an optional goal and optional starting members.                  |
-| `update_target_list`         | Rename a Target List, change its goal, or add a note to its activity.                                        |
-| `set_team_default_network`   | Set the selected Team's default Network for fresh automatic searches.                                        |
-| `create_saved_network`       | Save a group of people as a named Network from a result, a list of people or a file.                         |
-| `update_saved_network`       | Add people to a saved Network or rename it.                                                                  |
-| `import_connections`         | Import your own or your Team's authorized connection list from a file or pasted profiles.                    |
-| `remove_network_result_rows` | Remove matching rows from a result after you confirm the change.                                             |
-| `export_results`             | Export a result or a Target List's targets as a CSV file and private download link.                          |
-| `add_target_list_members`    | Add people or companies to a Target List.                                                                    |
-| `remove_target_list_members` | Remove people or companies from a Target List after you confirm the change.                                  |
-| `set_target_list_networks`   | Choose which Networks a Target List draws its people from, after you confirm the change.                     |
-| `archive_target_list`        | Archive a Target List after you confirm the change.                                                          |
-| `delete_saved_network`       | Delete one of your saved Networks after you confirm the change.                                              |
-| `set_active_icp`             | Set, clear or switch the ideal customer profile that guides your searches after you confirm it.              |
-| `create_slack_embed_link`    | Create a short-lived view link to one person's introduction paths for a chat app's side panel.               |
-| `save_result_as_target_list` | Save a People or Companies result as a read-only snapshot without starting outreach.                         |
+| Tool                         | Description                                                                                                       |
+| ---------------------------- | ----------------------------------------------------------------------------------------------------------------- |
+| `switch_team`                | Switch the Team Via works in, after a preview you confirm, and keep that choice across sessions.                  |
+| `complete_outreach_handoff`  | Mark a queued intro draft hand-off as drafted or skipped once your assistant has handled it.                      |
+| `draft_intro`                | Save or rewrite an intro request for yourself or someone in your active Team or its Networks, without sending it. |
+| `capture_to_dossier`         | Save research notes you provide to the Via records of the people and companies they mention.                      |
+| `delete_capture`             | Delete notes you saved to Via, with every record entry they created.                                              |
+| `stage_csv`                  | Stage a CSV file or mint a private Via upload link to get an attachment ID for searches, lists, and imports.      |
+| `explore_person_network`     | See the people a selected person knows whom you can reach, optionally filtered by role.                           |
+| `refine_network_result`      | Filter, sort, trim, group or re-rank a result into a new result, keeping the original.                            |
+| `create_target_list`         | Create an editable Target List with a name, an optional goal and optional starting members.                       |
+| `update_target_list`         | Rename a Target List, change its goal, or add a note to its activity.                                             |
+| `set_team_default_network`   | Set the selected Team's default Network for fresh automatic searches.                                             |
+| `create_saved_network`       | Save a group of people as a named Network from a result, a list of people or a file.                              |
+| `update_saved_network`       | Add people to a saved Network or rename it.                                                                       |
+| `import_connections`         | Import your own or your Team's authorized connection list from a file or pasted profiles.                         |
+| `remove_network_result_rows` | Remove matching rows from a result after you confirm the change.                                                  |
+| `export_results`             | Export a result or a Target List's targets as a CSV file and private download link.                               |
+| `add_target_list_members`    | Add people or companies to a Target List.                                                                         |
+| `remove_target_list_members` | Remove people or companies from a Target List after you confirm the change.                                       |
+| `set_target_list_networks`   | Choose which Networks a Target List draws its people from, after you confirm the change.                          |
+| `archive_target_list`        | Archive a Target List after you confirm the change.                                                               |
+| `delete_saved_network`       | Delete one of your saved Networks after you confirm the change.                                                   |
+| `set_active_icp`             | Set, clear or switch the ideal customer profile that guides your searches after you confirm it.                   |
+| `create_slack_embed_link`    | Create a short-lived view link to one person's introduction paths for a chat app's side panel.                    |
+| `save_result_as_target_list` | Save a People or Companies result as a read-only snapshot without starting outreach.                              |
 
 <!-- END GENERATED TOOLS -->
 
