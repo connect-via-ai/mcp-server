@@ -40,6 +40,10 @@ Via AI's MCP server gives AI assistants access to your professional network, so 
   Without `row_ids`, `limit` defaults to 25. Brief and full modes cover the same
   selected people. Another connected app can consume this payload; this read does
   not update your CRM or send email.
+- **Target List statuses**: Open a list to see each member's status by its name
+  on that list. “Not set” means no status was chosen. “Unavailable” means the
+  saved value has no matching label. A saved result without roster data has no
+  member statuses. Only statuses and members you can see are returned.
 - **CSV exports**: Export the complete saved result or Target List, not just its
   displayed page. After you confirm, the response includes the CSV as an embedded
   file and a private download link. A compatible client can save the file without
@@ -334,7 +338,7 @@ For a two-hop People result, `access_connector` names the person on the winning
 route when their identity is available. The two edge scores describe that
 route, not the number of mutual connections.
 
-<!-- BEGIN GENERATED TOOLS (scripts/render_mcp_public_readme.py) -->
+<!-- BEGIN GENERATED TOOLS -->
 
 ### Read-only queries
 
@@ -350,7 +354,7 @@ route, not the number of mutual connections.
 | `read_saved_network`            | Read one of your saved Networks and its members.                                                                           |
 | `summarize_results`             | Summarize a result, saved Network or Target List by company, role, industry, seniority or location.                        |
 | `read_saved_workflows`          | Read the saved Via workflows of your active Team, with their schedules and recent runs.                                    |
-| `read_target_lists`             | Browse your Target Lists, saved results, and their targets and activity.                                                   |
+| `read_target_lists`             | Browse your Target Lists, saved results, member statuses, and activity.                                                    |
 | `render_network_result`         | Display a completed People or Companies result.                                                                            |
 | `read_network_result_page`      | Read rows or progress from a saved search without running a new search.                                                    |
 | `open_selected_person_pathways` | Read introduction routes for one or up to 25 selected people, starting with your selected Networks plus top other ways in. |
