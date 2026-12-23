@@ -181,6 +181,9 @@ Data-only clients can read result rows and request a selected person's Pathways 
 Responses include each result row once, with page counts that match the returned rows.
 The result-row tool accepts either the returned continuation cursor or the next-page
 address. Paging reads the saved result and does not repeat the query.
+If a page is still loading or temporarily unavailable, retry the same page
+with the same results link and cursor. An expired or inaccessible result
+does not become available by retrying.
 
 Or add it to your Claude Code configuration directly:
 
