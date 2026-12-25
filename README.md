@@ -102,11 +102,11 @@ Via AI's MCP server gives AI assistants access to your professional network, so 
   writing profile. You own the draft. Edits by draft ID keep the saved sender
   unless you specify a different one. Nothing is sent.
 - **Built-in skills & prompts**: The MCP server publishes the **Network Workflow** skill
-  plus six network workflows (**Account Research**, **Warm Market Map**,
-  **Connector Asks**, **Pre-Meeting Brief**, **Customer & Portfolio Check-in**, and
-  **Backchannel Context**) directly over MCP: as skills (`io.modelcontextprotocol/skills`)
+  plus five network workflows (**Account Research**, **Warm Market Map**,
+  **Connector Asks**, **Pre-Meeting Brief**, and **Customer & Portfolio Check-in**)
+  directly over MCP: as skills (`io.modelcontextprotocol/skills`)
   for clients that support Skills over MCP, and as prompts (`prompts/list`) for every MCP
-  client. `prompts/list` also offers five quick-start prompts, such as finding who can
+  client. `prompts/list` also offers four quick-start prompts, such as finding who can
   introduce you to a company. No separate plugin or ZIP install is required, and every
   workflow guide stays current automatically with each server release.
 
@@ -293,12 +293,12 @@ To let your AI agent do this setup for you, paste this request into it:
 
 ## Companion skill / plugin
 
-Via serves the official **Network Workflow** skill and six ready-to-run workflow skills
+Via serves the official **Network Workflow** skill and five ready-to-run workflow skills
 (**Account Research**, **Warm Market Map**, **Connector Asks**, **Pre-Meeting Brief**,
-**Customer & Portfolio Check-in**, and **Backchannel Context**) directly from the MCP
-server via the `io.modelcontextprotocol/skills` extension (`skills/list`, `skills/get`,
-`resources/read` on `skill://` URIs, and `resources/directory/read`). The six workflows
-are also standard MCP prompts, alongside five quick-start prompts, for 11 prompts in
+and **Customer & Portfolio Check-in**) directly from the MCP server via the
+`io.modelcontextprotocol/skills` extension (`skills/list`, `skills/get`,
+`resources/read` on `skill://` URIs, and `resources/directory/read`). The five workflows
+are also standard MCP prompts, alongside four quick-start prompts, for nine prompts in
 `prompts/list`. Clients that support Skills over MCP (such as Claude, Claude Code, and VS Code)
 discover and load these skills on demand automatically when you connect — no ZIP download
 or manual install is required, and updates arrive automatically with each server release.
@@ -317,7 +317,7 @@ and standalone skill ZIPs remain available once you're signed in at
 The companion archive is optional. Downloads remain your choice in Via's setup card;
 the connector does not need a local skill installation to work.
 
-Skill version `2026.12.21.1` and plugin version `1.2.1` use the tools listed below.
+Skill version `2026.12.21.1` and plugin version `1.2.2` use the tools listed below.
 The companion keeps information from your other sources separate from Via's results.
 It reads relationship evidence for several people at once and checks each step of an
 introduction route through the selected person's Pathways. Missing evidence stays
