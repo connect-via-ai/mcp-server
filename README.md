@@ -504,6 +504,10 @@ not that the list is private.
   next step, ends with `Next:`. The same `code`, and any `retryable`,
   `retry_after_seconds` or `next_step`, are in `structuredContent`, so a client that
   reads only one channel still sees them.
+- **Person lookup unavailable:** If `run_network` returns `resolution_unavailable`
+  with `resolution_kind: person`, wait `retry_after_seconds` and retry the same
+  search once. This also applies to people in a staged file. If the retry fails,
+  report the error rather than treating those people as unmatched.
 - **Rate limited:** An HTTP 429 response carries a `Retry-After` header and a JSON body
   with `retry_after_seconds`. Wait that long, then repeat the same call once.
 - **Expired or invalid token:** A 401 response whose `WWW-Authenticate` header includes
