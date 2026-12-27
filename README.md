@@ -528,9 +528,11 @@ not that the list is private.
   remove unsupported fields. For a Companies result, request People with
   `run_network` and preserve the original filters and Networks. Do not
   repeat a permanent error unchanged. If the result has expired,
-  follow its search-again guidance. Temporary retrieval failures stay separate
-  from invalid selections; retry a temporary failure at most once, then stop
-  and report it if it persists.
+  follow its search-again guidance.
+- **Pathways temporarily unavailable:** When a page, export, or relationship
+  evidence request returns `pathway_owner_unavailable` with `retryable: true`,
+  retry the same request at most once. If it still fails, report the failure,
+  not an empty set of paths.
 - **No exact person match:** Check the reported search scope or supply an exact
   identifier. Searching a broader network or connection degree requires your
   explicit choice; an empty result does not establish that a person is unknown.
