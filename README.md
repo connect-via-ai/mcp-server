@@ -500,6 +500,9 @@ not that the list is private.
   `get_authenticated_user` shows your signed-in profile.
 - **Trial ended:** A personal account whose Via trial has ended gets a tool error with
   code `personal_plan_required` and a billing link. Subscribe in Via, then retry.
+- **Person signals disabled:** If the person view returns `enabled: false` and
+  `status: "disabled"`, Via did not read the timeline or relationship hypotheses.
+  This does not mean the person has no activity.
 - **Reading an error:** Every tool error begins `Error [code]:` and, when there is a
   next step, ends with `Next:`. The same `code`, and any `retryable`,
   `retry_after_seconds` or `next_step`, are in `structuredContent`, so a client that
