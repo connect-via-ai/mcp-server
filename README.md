@@ -328,9 +328,15 @@ explicit approval, and the connector keeps working without the companion.
 
 Every tool publishes the same readable name in `title` and `annotations.title`.
 `run_network` accepts `from` (network scopes, degree, strength), `to` (people, companies,
-roles, functions, seniority, titles, any_of, industries, locations, countries, stages,
-headcount bounds, past_companies, lists), `show` (`people|companies|connectors|roles|industries`),
-`attachment_id` (from `stage_csv`), and `handle`/`offset` for paging.
+roles, functions, seniority, titles, any_of, industries, organization_types, locations,
+countries, stages, headcount bounds, past_companies, lists), `show`
+(`people|companies|connectors|roles|industries`), `attachment_id` (from `stage_csv`),
+and `handle`/`offset` for paging.
+
+Use `to: {"organization_types": ["vc_pe_investor"]}` to find investment firms
+or people who work at them. Only companies with a matching recorded type qualify.
+If a type covers more than 30,000 employers, narrow the People search to named
+companies or search Companies instead.
 When you name a person, you can add their employer's `domain` or `company` name beside `name`; it only picks among people with that name and says which one it picked.
 The hint matches the current employer first, then any other current or past position in
 that person's own work history. When the name still matches several people, the question
