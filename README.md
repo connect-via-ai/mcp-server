@@ -329,7 +329,7 @@ explicit approval, and the connector keeps working without the companion.
 Every tool publishes the same readable name in `title` and `annotations.title`.
 `run_network` accepts `from` (network scopes, degree, strength), `to` (people, companies,
 roles, functions, seniority, titles, any_of, industries, organization_types, locations,
-countries, stages, headcount bounds, past_companies, portfolio_of, lists), `show`
+countries, stages, headcount bounds, past_companies, portfolio_of, recorded_roles, lists), `show`
 (`people|companies|connectors|roles|industries`), `attachment_id` (from `stage_csv`),
 and `handle`/`offset` for paging.
 
@@ -342,6 +342,11 @@ Use `to: {"portfolio_of": ["Sequoia Capital"]}` to find companies an investor
 backs or people who work at them. Name up to 20 investors. Via infers these
 relationships from current board roles, not funding records. If no portfolio
 is recorded for a known investor, that does not mean it has no investments.
+
+For People, use `to: {"companies": ["Acme"], "recorded_roles": ["board_member"]}`
+to find current directors, chairs and trustees. You can also ask for
+`past_board_member`, `advisory_board` or `board_observer`. Scope the search to
+companies or organization types. These are recorded seats, not a complete roster.
 
 When you name a person, you can add their employer's `domain` or `company` name beside `name`; it only picks among people with that name and says which one it picked.
 The hint matches the current employer first, then any other current or past position in
